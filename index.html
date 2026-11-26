@@ -1,0 +1,1017 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Guia de bolso de ultrassom à beira-leito (POCUS) para a atenção primária: mapa do corpo, fichas com anatomia e tela, fluxos e registro de treino. Funciona sem internet.">
+<meta name="theme-color" content="#0b7a75">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="POCUS APS">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<title>POCUS na APS</title>
+
+<style>
+@font-face{font-family:"Archivo";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/archivo-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/archivo-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"Archivo";font-weight:800;font-style:normal;font-display:swap;src:url("fonts/archivo-latin-800-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:400;font-style:normal;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-weight:700;font-style:normal;font-display:swap;src:url("fonts/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:600;font-style:normal;font-display:swap;src:url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2")}
+/* LAYOUT: atlas de bolso. Início = mapa do corpo; cada janela é uma página com blocos numerados na ordem do exame; telas de ultrassom escuras com rótulos em mono. */
+:root{
+  --paper:#f3f6f5;--card:#ffffff;--ink:#10191b;--mut:#4f5e5c;--line:#d3dedb;
+  --acc:#0b7a75;--on-acc:#ffffff;--alt:#c4472a;--soft:#e5efed;--soft2:#fbebe5;--scr:#06080a;
+  --f-d:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-b:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-m:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0b1112;--card:#121b1c;--ink:#e3ebea;--mut:#95a8a5;--line:#243536;
+  --acc:#40bbb3;--on-acc:#032321;--alt:#ff8a62;--soft:#14211f;--soft2:#2a1912;--scr:#000000;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0b1112;--card:#121b1c;--ink:#e3ebea;--mut:#95a8a5;--line:#243536;
+  --acc:#40bbb3;--on-acc:#032321;--alt:#ff8a62;--soft:#14211f;--soft2:#2a1912;--scr:#000000;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--paper);color:var(--ink);font:16.5px/1.55 var(--f-b);overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-d);letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.02;font-weight:800}
+h2{font-size:clamp(24px,3.6vw,32px);line-height:1.08;font-weight:800}
+h3{font-size:19px;line-height:1.2;font-weight:700}
+p{margin:0 0 10px}
+a{color:var(--acc)}
+.mono{font-family:var(--f-m);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.mut{color:var(--mut)}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+/* barra */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:8;background:var(--card);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:10px;padding-block:8px}
+.brand{font-family:var(--f-d);font-weight:800;font-size:18px;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;flex:none;min-height:44px}
+.brand svg{width:26px;height:26px}
+.tabs{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.tabs a{flex:none;padding:8px 13px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--card)}
+@media(max-width:560px){.brand span{display:none}}
+main{padding-bottom:64px}
+
+/* mapa */
+.hero{padding-block:28px 10px}
+.hero p{max-width:60ch;color:var(--mut);margin-top:8px}
+.map{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start;margin-top:18px}
+@media(max-width:820px){.map{grid-template-columns:minmax(0,1fr)}}
+.figure-map{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;position:relative}
+.figure-map svg{display:block;width:100%;height:auto;max-height:78vh;color:var(--ink)}
+.hot{cursor:pointer}
+.hot .dot{fill:var(--acc);stroke:var(--card);stroke-width:2}
+.hot text{fill:var(--on-acc);font:700 9.5px var(--f-m);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.hot:hover .dot,.hot:focus .dot,.hot.on .dot{fill:var(--alt)}
+.hot .ring{fill:none}
+.hot:focus{outline:none}
+.hot:focus-visible .ring{stroke:var(--acc);stroke-width:2;fill:none}
+.chooser{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chooser:empty{display:none}
+.legend{display:grid;gap:18px}
+.legend section h3{font-size:14px;font-family:var(--f-m);text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:6px}
+.wl{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;min-height:48px}
+.wl:hover{border-color:var(--acc)}
+.wl b{font-weight:700;font-size:15.5px;line-height:1.2}
+.wl small{display:block;color:var(--mut);font-size:13px;line-height:1.25}
+.num{flex:none;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--on-acc);font:700 11.5px var(--f-m);display:grid;place-items:center}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:14.5px;min-height:40px}
+
+/* ficha */
+.fhead{padding-block:22px 6px;display:grid;gap:10px}
+.crumbs{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crumbs a{font-size:14.5px}
+.fhead .q{font-size:18px;color:var(--mut);max-width:64ch;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.chip .mono{color:var(--mut)}
+.chip.bf{border-color:var(--acc);background:var(--soft)}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.pn a{display:flex;flex-direction:column;padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:var(--ink);min-height:56px;max-width:48%}
+.pn a span{font-size:12.5px;color:var(--mut);font-family:var(--f-m);text-transform:uppercase;letter-spacing:.05em}
+.pn a.next{margin-left:auto;text-align:right}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(14px,2.4vw,22px);margin-top:14px}
+.bh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.bh .n{font:600 13px var(--f-m);color:var(--acc)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.where{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:620px){.where{grid-template-columns:minmax(0,1fr)}}
+.where svg{display:block;width:100%;height:auto;max-height:320px;color:var(--ink)}
+.facts{display:grid;gap:8px}
+.fact{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.fact:last-child{border-bottom:0}
+.fact .mono{color:var(--mut);padding-top:2px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}}
+.panel{display:grid;gap:6px}
+.panel .mono{color:var(--mut)}
+.panel svg{display:block;width:100%;height:auto;border-radius:12px}
+.key{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:6px 16px}
+.key li{display:flex;gap:8px;align-items:flex-start;font-size:15px;line-height:1.35}
+.key .sw{flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font:700 11px var(--f-m);color:#10191b;border:1px solid rgba(0,0,0,.15)}
+.key .art{font-size:12.5px;color:var(--mut)}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:34px 44px minmax(0,1fr);gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--soft)}
+.steps li::before{counter-increment:st;content:counter(st);font:700 15px var(--f-m);color:var(--acc);text-align:center}
+.mv{display:grid;justify-items:center;gap:2px}
+.mv svg{width:30px;height:30px;color:var(--ink)}
+.mv span{font:600 9.5px var(--f-m);text-transform:uppercase;letter-spacing:.03em;color:var(--mut)}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 12px var(--f-m);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+td.n{background:var(--soft)}
+td.a{background:var(--soft2)}
+@media(max-width:640px){
+ table.stack thead{display:none}
+ table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}
+ table.stack td{border:0;padding:6px 10px;border-radius:8px;margin:2px 0}
+ table.stack td::before{content:attr(data-l);display:block;font:600 11px var(--f-m);text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+ table.stack td:first-child{font-weight:700;padding-left:0;background:none}
+}
+.cut{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cut li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:10px 12px;border-radius:12px;border:1px solid var(--line)}
+.cut b{font-family:var(--f-m);font-size:16px}
+.cut .src{font-size:13px;color:var(--mut);margin-left:auto}
+.bfbox{display:grid;gap:10px}
+.bfbox ul{margin:0;padding-left:1.2em}
+.bfbox li{margin:4px 0}
+.note{font-size:13.5px;color:var(--mut)}
+.traps{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.traps li{padding:10px 12px;border-radius:12px;border:1px dashed var(--alt);background:var(--soft2);font-size:15.5px}
+.reals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.reals figure{margin:0;background:var(--scr);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ri{position:relative;width:fit-content;max-width:100%;margin:0 auto}
+.ri img,.ri video{display:block;max-width:100%;width:auto;height:auto;max-height:360px}
+.reals figure>.ri{flex:none}
+.reals figure{align-items:stretch}
+.lb{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:#fff;color:#10191b;border:2px solid var(--acc);font:700 11px var(--f-m);display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+.lbk{margin:8px 0 0;padding-left:1.4em;font-size:14px}
+.lbk li{margin:2px 0}
+.lbk li::marker{font:700 12px var(--f-m);color:var(--acc)}
+.rn{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+
+.reals figcaption{padding:10px 12px;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;font-size:14px;line-height:1.35;flex:1}
+.tag{display:inline-block;font:700 11px var(--f-m);text-transform:uppercase;letter-spacing:.05em;padding:2px 7px;border-radius:6px;margin-right:6px;background:var(--acc);color:var(--on-acc)}
+.tag.x{background:var(--alt);color:#fff}
+.tag.d{background:var(--line);color:var(--ink)}
+.cred{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.links{margin:12px 0 0;padding-left:1.2em}
+.links li{margin:6px 0}
+
+/* básico */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.card h3{margin-bottom:8px}
+.card ul{margin:0;padding-left:1.2em}
+.card li{margin:4px 0}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.moves div{display:grid;justify-items:center;text-align:center;gap:4px;padding:10px;border-radius:12px;background:var(--soft);font-size:14px}
+.moves svg{width:44px;height:44px;color:var(--ink)}
+.moves b{font-size:14.5px}
+.greys{display:grid;gap:6px}
+.greys div{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.greys i{display:block;height:28px;border-radius:6px;border:1px solid var(--line)}
+
+/* fluxos */
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px}
+.flow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column}
+.flow h3{margin-bottom:12px}
+.node{border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.35}
+.node.q{background:var(--ink);color:var(--card);font-weight:700;text-align:center}
+.node.o{background:var(--soft);border:1px solid var(--line)}
+.node.x{background:var(--soft2);border:1px solid var(--alt)}
+.node b{display:block;font:700 11.5px var(--f-m);text-transform:uppercase;letter-spacing:.05em;color:var(--acc);margin-bottom:2px}
+.node.x b{color:var(--alt)}
+.down{height:20px;position:relative}
+.down::before{content:"";position:absolute;left:50%;top:0;bottom:6px;width:2px;background:var(--mut);transform:translateX(-1px)}
+.down::after{content:"";position:absolute;left:50%;bottom:0;border:6px solid transparent;border-top-color:var(--mut);border-bottom:0;transform:translateX(-6px)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;position:relative;padding-top:18px}
+.split::before{content:"";position:absolute;top:0;left:25%;right:25%;height:12px;border:2px solid var(--mut);border-bottom:0;border-radius:8px 8px 0 0}
+.split.s4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.flow .go{margin-top:auto;padding-top:12px;font-size:14px}
+
+/* treino */
+.tsum{display:flex;flex-wrap:wrap;gap:10px 30px;margin:14px 0}
+.tsum div{font-size:14px;color:var(--mut)}
+.tsum b{display:block;font:800 32px var(--f-d);color:var(--ink);line-height:1.05}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.trow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px}
+.trow .top{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.trow .top a{font-weight:700;color:var(--ink)}
+.trow .cnt{font:600 13px var(--f-m);color:var(--mut);flex:none}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:13.5px;border:0;background:var(--card);color:var(--ink);min-height:40px;cursor:pointer;padding:4px}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--acc);color:var(--on-acc);font-weight:700}
+.seg button[aria-pressed="true"][data-v="2"]{background:var(--ink);color:var(--card)}
+.sv{grid-template-columns:auto auto;width:fit-content;max-width:100%;margin:0 0 12px}
+.sv button{padding:6px 14px}
+.sv button[data-sv="x"][aria-pressed="true"]{background:var(--alt);color:#fff}
+.thumbs{display:flex;flex-wrap:wrap;gap:6px}
+.thumbs:empty{display:none}
+.thumb{position:relative}
+.thumb img{width:84px;height:63px;object-fit:cover;border-radius:8px;background:var(--scr);display:block}
+.thumb button{position:absolute;top:2px;right:2px;min-height:24px;padding:0 6px;font-size:12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+form.log{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;align-items:end}
+form.log label{display:grid;gap:4px;font-size:13.5px;color:var(--mut)}
+input,select,textarea{font:inherit;font-size:15.5px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px;width:100%}
+button.b{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;font-weight:700}
+button.b.pri{background:var(--acc);color:var(--on-acc)}
+.diary{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.diary li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px}
+.diary .d{font:600 12.5px var(--f-m);color:var(--mut)}
+.diary .qb{font:700 11px var(--f-m);text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--soft)}
+.diary .qb.l{background:var(--soft2)}
+.diary button{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;min-height:36px;min-width:36px}
+.status{font-size:14px;color:var(--mut);margin:6px 0 0}
+pre{background:var(--soft);border-radius:10px;padding:12px;white-space:pre-wrap;font:14px/1.5 var(--f-m);margin:8px 0}
+.refs{padding-left:1.3em}
+.refs li{margin:7px 0;font-size:15px}
+.vis{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(prefers-reduced-motion:no-preference){.wl,.pn a,.pill{transition:border-color .15s,transform .15s}.wl:hover,.pn a:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+
+
+<header class="bar"><div class="wrap">
+<a class="brand" href="#mapa" aria-label="POCUS na APS, início"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 L3 19 A12 12 0 0 0 23 19 Z" fill="var(--scr)"/><path d="M13 3 L7 13 A7 7 0 0 0 19 13 Z" fill="var(--acc)"/></svg><span>POCUS na APS</span></a>
+<nav class="tabs" aria-label="Seções">
+<a href="#mapa" data-tab="mapa">Mapa</a>
+<a href="#basico" data-tab="basico">Básico</a>
+<a href="#fluxos" data-tab="fluxos">Fluxos</a>
+<a href="#treino" data-tab="treino">Meu treino</a>
+<a href="#fontes" data-tab="fontes">Fontes</a>
+</nav>
+</div></header>
+
+<main id="app"></main>
+<input type="file" id="filein" accept="image/*" class="vis" tabindex="-1" aria-hidden="true">
+
+<script>
+window.IMGS={"lung_seashore": {"file": "sea_shore_sign_on_a_lung_ultrasound.jpg", "w": 845, "h": 508, "cap": "Modo M: \"sinal da praia\", pleura deslizando", "alt": "Modo M do pulmão com sinal da praia", "kind": "n", "title": "Sea shore sign on a lung ultrasound.jpg", "page": "https://commons.wikimedia.org/wiki/File:Sea_shore_sign_on_a_lung_ultrasound.jpg", "license": "CC BY-SA 4.0", "author": "Tinss", "labels": [[29.5, 51.0, "\"Mar\": tecidos parados (linhas)"], [70.5, 57.3, "Pleura"], [40.9, 81.2, "\"Areia\": pulmão deslizando"]], "note": ""}, "lung_blines": {"file": "b_lines_on_a_lung_ultrasound_of_a_patien.jpg", "w": 707, "h": 813, "cap": "Linhas B: raios verticais da pleura até o fundo", "alt": "Ultrassom de pulmão com várias linhas B", "kind": "x", "title": "B lines on a lung ultrasound of a patient with fibrosis.jpg", "page": "https://commons.wikimedia.org/wiki/File:B_lines_on_a_lung_ultrasound_of_a_patient_with_fibrosis.jpg", "license": "CC BY-SA 4.0", "author": "Tinss", "labels": [[52.2, 7.3, "Linha pleural"], [43.5, 53.1, "Linhas B: faixas claras verticais até o fundo"]], "note": ""}, "lung_effusion": {"file": "pleural_effusion_2.jpg", "w": 720, "h": 401, "cap": "Derrame pleural: preto acima do diafragma", "alt": "Derrame pleural ao ultrassom", "kind": "x", "title": "Pleural effusion 2.jpg", "page": "https://commons.wikimedia.org/wiki/File:Pleural_effusion_2.jpg", "license": "CC BY-SA 4.0", "author": "Harstonraven", "labels": [], "note": "Rótulos da imagem original: Pleural effusion = derrame pleural, Lung = pulmão, Heart = coração."}, "plax": {"file": "leftparasternallongaxis.jpg", "w": 224, "h": 159, "cap": "Paraesternal eixo longo real: VE deitado, aorta e AE à direita", "alt": "Paraesternal eixo longo real com esquema anatômico", "kind": "n", "title": "LeftParasternalLongAxis.gif", "page": "https://commons.wikimedia.org/wiki/File:LeftParasternalLongAxis.gif", "license": "CC BY 2.5", "author": "Patrick J. Lynch and C. Carl Jaffe", "labels": [], "note": "Siglas em inglês: LV = VE, LA = AE, AV = valva aórtica, MV = mitral, RVOT = via de saída do VD."}, "a4c": {"file": "apical_4_chamber_view.jpg", "w": 180, "h": 180, "cap": "Apical 4 câmaras real: ápice em cima, VE à direita da tela", "alt": "Apical 4 câmaras real com esquema anatômico", "kind": "n", "title": "Apical 4 chamber view.png", "page": "https://commons.wikimedia.org/wiki/File:Apical_4_chamber_view.png", "license": "CC BY 2.5", "author": "Patrick J. Lynch and C. Carl Jaffe", "labels": [], "note": "Siglas em inglês: RV = VD, LV = VE, RA = AD, LA = AE."}, "sub": {"file": "subcostal_view_of_heart.jpg", "w": 180, "h": 229, "cap": "Subcostal real: fígado em cima, coração abaixo", "alt": "Subcostal real com esquema anatômico", "kind": "n", "title": "Subcostal view of heart.gif", "page": "https://commons.wikimedia.org/wiki/File:Subcostal_view_of_heart.gif", "license": "CC BY 2.5", "author": "Patrick J. Lynch and C. Carl Jaffe", "labels": [], "note": "Siglas em inglês: RV = VD, LV = VE, RA = AD, LA = AE."}, "vci": {"file": "inferior_vena_cava_ultrasound.jpg", "w": 430, "h": 342, "cap": "Clipe real: VCI entrando no átrio, variando com a respiração", "alt": "Veia cava inferior em eixo longo", "kind": "n", "title": "Inferior vena cava ultrasound.gif", "page": "https://commons.wikimedia.org/wiki/File:Inferior_vena_cava_ultrasound.gif", "license": "CC BY-SA 4.0", "author": "Tinss", "labels": [[52.3, 28.0, "Fígado"], [60.5, 53.0, "VCI (faixa preta)"]], "note": "", "clip": "vci_clip.mp4"}, "aorta_n": {"file": "us_normal_abdominal_aorta.jpg", "w": 892, "h": 796, "cap": "Aorta normal medida, à frente da vértebra", "alt": "Aorta abdominal normal transversal", "kind": "n", "title": "US normal abdominal aorta.JPG", "page": "https://commons.wikimedia.org/wiki/File:US_normal_abdominal_aorta.JPG", "license": "CC BY-SA 3.0", "author": "James Heilman, MD", "labels": [[46.2, 40.0, "Aorta medida (~1,9 cm)"]], "note": ""}, "aorta_aaa": {"file": "ultrasonography_of_abdominal_aortic_aneu.jpg", "w": 369, "h": 551, "cap": "Aneurisma: aorta larga com trombo na parede", "alt": "Aneurisma de aorta abdominal transversal", "kind": "x", "title": "Ultrasonography of abdominal aortic aneurysm in axial plane.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_abdominal_aortic_aneurysm_in_axial_plane.jpg", "license": "CC0", "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None", "labels": [[48.7, 72.0, "Aorta dilatada (aneurisma)"]], "note": ""}, "kid_hydro": {"file": "ultrasound_of_right_kidney_moderate_hydr.jpg", "w": 900, "h": 457, "cap": "Hidronefrose moderada: cálices pretos", "alt": "Rim com hidronefrose moderada", "kind": "x", "title": "Ultrasound of right kidney moderate hydronephrosis.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ultrasound_of_right_kidney_moderate_hydronephrosis.jpg", "license": "CC BY-SA 4.0", "author": "Cerevisae", "labels": [], "note": "Rótulo original: Dilated calyx = cálice dilatado."}, "kid_stone": {"file": "ultrasonography_of_centrally_located_sto.jpg", "w": 883, "h": 710, "cap": "Cálculo renal: ponto branco com sombra", "alt": "Rim com cálculo e sombra acústica", "kind": "x", "title": "Ultrasonography of centrally-located stone with posterior shadowing.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_centrally-located_stone_with_posterior_shadowing.jpg", "license": "CC BY 4.0", "author": "Kristoffer Lindskov Hansen, Michael Bachmann Nielsen and Caroline Ewertsen", "labels": [[67.4, 53.8, "Rim"], [39.1, 37.4, "Cálculo (branco)"], [41.3, 62.6, "Sombra"]], "note": ""}, "gb_stone": {"file": "ultrasonography_of_a_gallstone.jpg", "w": 308, "h": 342, "cap": "Cálculo: branco embaixo, com sombra", "alt": "Vesícula com cálculo", "kind": "x", "title": "Ultrasonography of a gallstone.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_a_gallstone.jpg", "license": "CC BY 4.0", "author": "Michael Macias", "labels": [[32.6, 38.0, "Vesícula (bile preta)"], [47.8, 62.0, "Cálculo"], [45.7, 82.0, "Sombra acústica"]], "note": ""}, "gb_chole": {"file": "ultrasonography_of_cholecystitis.jpg", "w": 673, "h": 571, "cap": "Colecistite: parede grossa ao redor da bile", "alt": "Vesícula com parede espessada", "kind": "x", "title": "Ultrasonography of cholecystitis.jpg", "page": "https://commons.wikimedia.org/wiki/File:Ultrasonography_of_cholecystitis.jpg", "license": "CC0", "author": "Mikael Häggström, M.D. Author info - Reusing images- Conflicts of interest: None", "labels": [[62.0, 38.0, "Bile"], [27.0, 50.0, "Parede espessada"]], "note": ""}, "ascites": {"file": "ascites_ultrasound_2.jpg", "w": 578, "h": 484, "cap": "Ascite: preto livre envolvendo as estruturas", "alt": "Ascite ao ultrassom", "kind": "x", "title": "Ascites ultrasound 2.JPG", "page": "https://commons.wikimedia.org/wiki/File:Ascites_ultrasound_2.JPG", "license": "CC BY 3.0", "author": "Samir", "labels": [[80.4, 33.0, "Líquido livre (preto)"], [55.4, 70.0, "Mais líquido entre as estruturas"]], "note": ""}, "dvt_fem": {"file": "dvtingroinnocompresible.jpg", "w": 500, "h": 454, "cap": "TVP: veia femoral não colaba ao comprimir", "alt": "Veia femoral com trombo não compressível", "kind": "x", "title": "DVTInGroinNoCompresible.png", "page": "https://commons.wikimedia.org/wiki/File:DVTInGroinNoCompresible.png", "license": "CC BY-SA 4.0", "author": "James Heilman, MD", "labels": [[62.0, 29.2, "Veia com trombo: cinza por dentro, não colaba"]], "note": ""}, "baker": {"file": "baker_s_cyst.jpg", "w": 405, "h": 278, "cap": "Cisto de Baker: coleção preta alongada atrás do joelho", "alt": "Cisto de Baker ao ultrassom", "kind": "x", "title": "Baker's cyst.jpg", "page": "https://commons.wikimedia.org/wiki/File:Baker%27s_cyst.jpg", "license": "CC BY-SA 3.0", "author": "Intermedichbo", "labels": [[59.3, 21.6, "Cisto: coleção preta alongada"]], "note": ""}, "gs_yolk": {"file": "doubleringandyoke.jpg", "w": 419, "h": 315, "cap": "Saco gestacional com anel duplo e vesícula vitelínica (setas)", "alt": "Saco gestacional com vesícula vitelínica", "kind": "n", "title": "Doubleringandyoke.PNG", "page": "https://commons.wikimedia.org/wiki/File:Doubleringandyoke.PNG", "license": "CC BY-SA 3.0", "author": "James Heilman, MD", "labels": [[28.6, 58.7, "Saco gestacional (preto)"], [50.0, 39.1, "Vesícula vitelínica (anel)"]], "note": "As setas vermelhas são da imagem original."}, "gs_embryo": {"file": "embryo_at_5_weeks.jpg", "w": 419, "h": 367, "cap": "Saco gestacional com embrião inicial", "alt": "Saco gestacional com embrião", "kind": "n", "title": "Embryo at 5 weeks.JPG", "page": "https://commons.wikimedia.org/wiki/File:Embryo_at_5_weeks.JPG", "license": "CC BY 2.5", "author": "X.Compagnion", "labels": [[39.1, 38.8, "Saco gestacional"], [66.7, 45.9, "Embrião inicial (entre as cruzes)"]], "note": ""}};
+</script>
+<script>
+{
+/* ================= desenho do corpo ================= */
+const HALF="M100 56 L92 56 L92 66 C80 70 62 72 52 78 C44 83 41 94 39 108 L32 168 L27 226 C26 236 32 238 35 230 L44 172 L51 126 C54 142 58 160 60 182 C61 196 57 214 57 232 C57 260 60 290 63 322 C64 350 66 380 69 408 C70 418 86 420 86 410 C86 380 87 350 89 324 C91 296 94 270 98 254 L100 252";
+const MARKS="M60 76 Q80 72 98 76 M100 80 V150 M100 150 Q80 166 58 170 M66 236 Q84 248 98 254 M86 120 Q92 126 98 122";
+const silhouette=`<g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="100" cy="34" r="20"/><path d="${HALF}"/><path d="${HALF}" transform="translate(200 0) scale(-1 1)"/></g><g fill="none" stroke="currentColor" stroke-width="1" opacity=".38"><path d="${MARKS}"/><path d="${MARKS}" transform="translate(200 0) scale(-1 1)"/><circle cx="100" cy="196" r="2.5"/><ellipse cx="76" cy="322" rx="7" ry="9"/><ellipse cx="124" cy="322" rx="7" ry="9"/></g>`;
+const VB={full:'0 0 200 440',torso:'22 48 156 214',abd:'26 120 148 150',leg:'30 220 140 210',neck:'40 8 120 110'};
+const probe=p=>`<g transform="translate(${p.x} ${p.y}) rotate(${p.r})"><rect x="-13" y="-5" width="26" height="10" rx="4" fill="var(--acc)"/><circle cx="9" cy="0" r="2.8" fill="#fff"/></g>`+(p.t?`<text x="${p.x+(p.tx||0)}" y="${p.y+(p.ty||16)}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--acc)" font-family="IBM Plex Mono,monospace">${p.t}</text>`:'');
+const bodySVG=(view,probes,extra)=>`<svg viewBox="${VB[view]}" role="img" aria-label="Posição do transdutor"><text x="${VB[view].split(' ')[0]*1+4}" y="${VB[view].split(' ')[1]*1+12}" font-size="9" fill="currentColor" opacity=".6" font-family="IBM Plex Mono,monospace">D</text><text x="${VB[view].split(' ')[0]*1+VB[view].split(' ')[2]*1-10}" y="${VB[view].split(' ')[1]*1+12}" font-size="9" fill="currentColor" opacity=".6" font-family="IBM Plex Mono,monospace">E</text>${silhouette}${extra||''}${probes.map(probe).join('')}</svg>`;
+
+/* ================= telas esquemáticas ================= */
+const E={fluid:'#050607',tissue:'#737b85',dark:'#4c535b',fat:'#9199a1',bright:'#e9eef3',shadow:'#030405',air:'#3c434b',muscle:'#565d66',soft:'#383e46'};
+const C={liver:'#a0603f',kidney:'#8c3b3b',sinus:'#f0d58a',spleen:'#8a5470',lung:'#f2aab6',rib:'#efe6cf',pleura:'#3d9fc9',muscle:'#c96b5c',fat:'#f6dd8a',skin:'#efc8a8',rv:'#5b8bd9',lv:'#d9534f',ra:'#93b6ec',la:'#ec8f88',ao:'#a8322d',myo:'#b5574b',valve:'#f4e6b4',peri:'#e0b23a',vein:'#5b8bd9',art:'#d9534f',bladder:'#e9c94a',uterus:'#e094aa',gb:'#58b26f',space:'#2f8fbf',fluidB:'#9fd3ee',bowel:'#e7a3a3',bone:'#efe6cf',nerve:'#f2d34a',thy:'#e58c4f',trach:'#d8dde2',eso:'#c99a6b',tendon:'#efe1a8',diaph:'#d9a066',rectum:'#9a6a48',gsring:'#f0d58a'};
+// S(echo, anatColor, svg, label, [x,y] badge, kind: 'f' fill | 's' stroke)
+const S=(e,c,s,l,at,k)=>({e,c,s,l,at,k:k||'f'});
+const fanClip="M120 6 L12 132 A170 170 0 0 0 228 132 Z";
+// faixa ondulada entre y1 e y2 (camadas de tecido)
+const bd=(y1,y2,a=3)=>`<path d="M-4 ${y1} Q60 ${y1-a} 120 ${y1} T244 ${y1} V${y2} Q180 ${y2+a} 120 ${y2} T-4 ${y2} Z"/>`;
+const top=(y,a=3)=>bd(-10,y,a);
+const SCR={
+pulmao:{f:'lin',items:[
+ S('air',C.lung,'<path d="M-4 54 Q60 50 120 54 T244 54 V184 H-4Z"/>','Pulmão (cheio de ar)',[120,150]),
+ S('shadow',null,'<path d="M16 56 Q40 60 64 56 L74 184 H8Z"/>','Sombra da costela',[40,120]),
+ S('shadow',null,'<path d="M176 56 Q200 60 224 56 L232 184 H166Z"/>',null),
+ S('fat',C.skin,top(28),'Pele e subcutâneo',[120,14]),
+ S('muscle',C.muscle,bd(28,46,4),'Músculos intercostais',[120,37]),
+ S('bright',C.rib,'<path d="M14 52 Q16 41 40 41 Q66 41 66 51 Q64 60 40 59 Q14 60 14 52Z"/>','Costela',[40,50]),
+ S('bright',C.rib,'<path d="M174 51 Q176 41 200 41 Q226 41 226 52 Q224 60 200 59 Q174 60 174 51Z"/>',null),
+ S('bright',C.pleura,'<path d="M64 55 Q120 51 176 55" stroke-width="4" stroke-linecap="round" fill="none"/>','Pleura (linha pleural)',[120,64],'s'),
+ S('bright',null,'<path d="M70 103 Q120 99 170 103" stroke-width="2.5" opacity=".6" fill="none"/><path d="M74 150 Q120 146 166 150" stroke-width="2" opacity=".35" fill="none"/>','Linhas A (eco repetido da pleura)',[150,112],'s')]},
+plax:{f:'fan',mk:'r',items:[
+ S('soft',C.skin,top(28,4),'Parede torácica',[60,16]),
+ S('fluid',C.rv,'<path d="M30 48 Q60 32 118 34 Q166 36 180 48 Q150 56 110 54 Q62 56 30 58Z"/>','VD (ventrículo direito)',[115,44]),
+ S('tissue',C.myo,'<path d="M22 62 Q90 54 180 54 Q184 59 179 64 Q100 64 26 74Z"/>','Septo interventricular',[60,63]),
+ S('fluid',C.lv,'<path d="M24 80 Q60 70 118 74 Q160 76 168 92 Q154 108 102 108 Q50 108 28 98 Q18 90 24 80Z"/>','VE (ventrículo esquerdo)',[96,90]),
+ S('fluid',C.ao,'<path d="M178 50 Q196 44 214 47 Q230 49 244 47 V64 Q228 62 212 64 Q194 67 178 66 Q172 58 178 50Z"/>','Raiz da aorta',[206,57]),
+ S('fluid',C.la,'<path d="M168 94 Q168 76 192 76 Q218 77 218 95 Q216 112 192 112 Q170 112 168 94Z"/>','AE (átrio esquerdo)',[192,94]),
+ S('tissue',C.myo,'<path d="M26 110 Q100 116 166 112 Q170 118 164 124 Q96 128 30 122Z"/>','Parede posterior do VE',[60,116]),
+ S('bright',C.valve,'<path d="M164 64 Q150 72 142 86M170 108 Q158 106 150 99" stroke-width="2.5" stroke-linecap="round" fill="none"/>','Valva mitral',[150,78],'s'),
+ S('bright',C.peri,'<path d="M20 132Q120 126 232 126" stroke-width="3" fill="none"/>','Pericárdio',[110,138],'s'),
+ S('fluid',C.ao,'<circle cx="198" cy="146" r="8"/>','Aorta descendente',[198,146])]},
+psax:{f:'fan',mk:'r',items:[
+ S('soft',C.skin,top(24,4),'Parede torácica',[50,14]),
+ S('fluid',C.rv,'<path d="M48 72Q58 32 120 34Q172 36 184 58Q146 46 120 56Q80 54 48 72Z"/>','VD (meia-lua)',[96,46]),
+ S('tissue',C.myo,'<circle cx="125" cy="98" r="40"/>','Miocárdio do VE',[160,80]),
+ S('fluid',C.lv,'<circle cx="125" cy="98" r="28"/>','Cavidade do VE',[125,90]),
+ S('tissue','#8e3d33','<circle cx="111" cy="112" r="6"/>','Músculos papilares',[111,112]),
+ S('tissue','#8e3d33','<circle cx="140" cy="111" r="6"/>',null),
+ S('bright',C.peri,'<path d="M60 146Q125 160 192 142" stroke-width="3" fill="none"/>','Pericárdio',[125,154],'s')]},
+a4c:{f:'fan',mk:'r',items:[
+ S('tissue',C.myo,'<path d="M120 18 Q66 36 62 104 Q62 162 120 168 Q178 164 180 104 Q176 36 120 18Z"/>','Miocárdio',[172,60]),
+ S('tissue',C.myo,'<path d="M120 30 L122 124" stroke-width="9" fill="none"/>','Septo',[121,60],'s'),
+ S('fluid',C.rv,'<ellipse cx="94" cy="76" rx="19" ry="40" transform="rotate(20 94 76)"/>','VD',[94,78]),
+ S('fluid',C.lv,'<ellipse cx="148" cy="72" rx="23" ry="46" transform="rotate(-14 148 72)"/>','VE',[148,74]),
+ S('fluid',C.ra,'<ellipse cx="92" cy="142" rx="22" ry="18"/>','AD',[92,142]),
+ S('fluid',C.la,'<ellipse cx="150" cy="144" rx="24" ry="19"/>','AE',[150,144]),
+ S('bright',C.valve,'<path d="M72 122L110 123" stroke-width="2.5" fill="none"/>','Valva tricúspide',[86,116],'s'),
+ S('bright',C.valve,'<path d="M128 123L172 121" stroke-width="2.5" fill="none"/>','Valva mitral',[160,116],'s')]},
+sub:{f:'fan',mk:'r',items:[
+ S('tissue',C.liver,'<path d="M0 0H240V40Q160 60 0 76Z"/>','Fígado (janela)',[90,34]),
+ S('bright',C.peri,'<path d="M20 82Q120 60 232 54" stroke-width="3" fill="none"/>','Pericárdio',[200,52],'s'),
+ S('fluid',C.rv,'<path d="M40 94Q120 68 212 66Q202 84 120 92Q70 100 40 106Z"/>','VD',[130,82]),
+ S('tissue',C.myo,'<path d="M40 108Q120 96 210 88" stroke-width="5" fill="none"/>','Septo',[60,104],'s'),
+ S('fluid',C.lv,'<ellipse cx="150" cy="114" rx="54" ry="14" transform="rotate(-10 150 114)"/>','VE',[156,114]),
+ S('fluid',C.ra,'<ellipse cx="62" cy="130" rx="28" ry="14"/>','Átrios',[62,130])]},
+vci:{f:'fan',items:[
+ S('tissue',C.liver,'<rect width="240" height="180"/>','Fígado',[180,40]),
+ S('fluid',C.vein,'<path d="M30 90Q120 84 230 92L230 112Q120 106 30 112Z"/>','VCI (veia cava inferior)',[170,102]),
+ S('fluid',C.ra,'<ellipse cx="22" cy="100" rx="28" ry="26"/>','AD (átrio direito)',[22,100]),
+ S('fluid','#7aa3e0','<path d="M70 30Q78 60 72 88L86 88Q92 60 84 30Z"/>','Veia hepática',[79,50]),
+ S('bright',C.diaph,'<path d="M50 20 Q40 80 52 150" stroke-width="3" fill="none"/>','Diafragma',[44,140],'s')]},
+fqsd:{f:'fan',items:[
+ S('tissue',C.liver,'<path d="M0 0H240V60Q150 64 110 80Q80 95 60 150H0Z"/>','Fígado',[120,36]),
+ S('tissue',C.lung,'<path d="M0 0H40Q20 70 32 140H0Z"/>','Tórax (acima do diafragma)',[18,60]),
+ S('bright',C.diaph,'<path d="M42 22Q22 70 34 132" stroke-width="4" fill="none"/>','Diafragma',[36,100],'s'),
+ S('dark',C.kidney,'<ellipse cx="160" cy="110" rx="52" ry="25" transform="rotate(-10 160 110)"/>','Rim direito (córtex)',[196,118]),
+ S('bright',C.sinus,'<ellipse cx="160" cy="110" rx="30" ry="9" transform="rotate(-10 160 110)"/>','Seio renal',[156,111]),
+ S('bright',C.space,'<path d="M84 98Q120 76 205 82" stroke-width="2" stroke-dasharray="5 4" fill="none"/>','Espaço de Morison: o líquido aparece aqui',[150,74],'s')]},
+fqse:{f:'fan',items:[
+ S('tissue',C.lung,'<path d="M0 0H36Q18 70 30 140H0Z"/>','Tórax (acima do diafragma)',[16,60]),
+ S('tissue',C.spleen,'<path d="M44 30Q120 20 152 50Q132 86 72 100Q44 80 44 30Z"/>','Baço',[96,58]),
+ S('bright',C.diaph,'<path d="M34 26Q18 70 32 122" stroke-width="4" fill="none"/>','Diafragma',[26,110],'s'),
+ S('bright',C.space,'<path d="M46 30Q32 70 48 102" stroke-width="2" stroke-dasharray="5 4" fill="none"/>','Espaço subfrênico: o líquido começa aqui',[56,40],'s'),
+ S('dark',C.kidney,'<ellipse cx="166" cy="122" rx="44" ry="22" transform="rotate(-8 166 122)"/>','Rim esquerdo',[196,128]),
+ S('bright',C.sinus,'<ellipse cx="166" cy="122" rx="24" ry="8" transform="rotate(-8 166 122)"/>','Seio renal',[160,122])]},
+fpel:{f:'fan',items:[
+ S('muscle',C.muscle,top(26,4),'Parede abdominal',[60,14]),
+ S('air',C.bowel,'<circle cx="38" cy="64" r="16"/><circle cx="202" cy="64" r="16"/>','Alças intestinais',[38,64]),
+ S('fluid',C.bladder,'<path d="M74 46 Q72 34 98 35 Q120 38 144 35 Q170 34 168 50 Q170 70 164 86 Q156 99 120 98 Q84 99 76 86 Q70 66 74 46Z"/>','Bexiga',[120,64]),
+ S('tissue',C.uterus,'<ellipse cx="120" cy="122" rx="42" ry="17"/>','Útero (ou próstata)',[120,122]),
+ S(null,C.space,'<path d="M66 104Q120 160 174 104" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/>','Fundo de saco: o líquido aparece aqui',[174,118],'s'),
+ S('dark',C.rectum,'<ellipse cx="120" cy="156" rx="18" ry="9"/>','Reto',[120,156])]},
+aorta:{f:'fan',items:[
+ S('muscle',C.muscle,top(22,4),'Parede abdominal',[200,12]),
+ S('tissue',C.liver,'<path d="M0 0H110Q90 60 0 92Z"/>','Fígado (lobo esquerdo)',[36,40]),
+ S('shadow',null,'<path d="M108 44 Q128 48 148 44 L152 84 Q128 90 104 84Z"/>','Sombra do gás',[128,64]),
+ S('bright',C.bowel,'<ellipse cx="128" cy="42" rx="22" ry="5"/>','Gás intestinal (afaste pressionando)',[160,38]),
+ S('shadow',null,'<path d="M82 150 Q120 132 158 150 L166 190 H74Z"/>',null),
+ S('bright',C.bone,'<path d="M80 152Q120 128 160 152" stroke-width="6" fill="none"/>','Corpo vertebral',[120,150],'s'),
+ S('fluid',C.art,'<circle cx="142" cy="112" r="16"/>','Aorta',[142,112]),
+ S('fluid',C.vein,'<ellipse cx="92" cy="112" rx="18" ry="8"/>','VCI',[92,112])]},
+rim:{f:'fan',items:[
+ S('tissue',C.liver,'<path d="M0 0H240V50Q150 54 90 70Q50 84 30 120H0Z"/>','Fígado',[100,32]),
+ S('muscle',C.muscle,'<path d="M0 152Q120 140 240 152V180H0Z"/>','Músculos lombares',[200,164]),
+ S('dark',C.kidney,'<ellipse cx="140" cy="104" rx="72" ry="32" transform="rotate(-8 140 104)"/>','Córtex renal',[84,108]),
+ S('bright',C.sinus,'<ellipse cx="140" cy="104" rx="42" ry="12" transform="rotate(-8 140 104)"/>','Seio renal (gordura e sistema coletor)',[146,103])]},
+bexiga:{f:'fan',items:[
+ S('muscle',C.muscle,top(24,4),'Parede abdominal',[60,12]),
+ S('fluid',C.bladder,'<path d="M66 54 Q64 38 92 39 Q120 43 150 39 Q178 38 176 56 Q178 82 170 102 Q160 117 120 116 Q80 117 70 102 Q62 80 66 54Z"/>','Bexiga',[120,70]),
+ S('tissue',C.uterus,'<ellipse cx="120" cy="138" rx="36" ry="14"/>','Útero ou próstata',[120,138]),
+ S('bright',null,'<path d="M66 122H174M66 117V127M174 117V127M190 42V112M185 42H195M185 112H195" stroke-width="2" fill="none" stroke="#4fd1c5"/>','Medidas: largura e altura',[196,80],'s')]},
+vesicula:{f:'fan',items:[
+ S('tissue',C.liver,'<rect width="240" height="180"/>','Fígado',[40,40]),
+ S('fluid',C.gb,'<path d="M48 92Q58 60 120 62Q182 64 192 88Q172 106 110 106Q60 106 48 92Z"/>','Vesícula biliar',[110,84]),
+ S('bright','#2e7d4a','<path d="M48 92Q58 60 120 62Q182 64 192 88Q172 106 110 106Q60 106 48 92Z" stroke-width="2" fill="none"/>','Parede (normal ≤ 3 mm)',[186,74],'s'),
+ S('bright',C.sinus,'<path d="M104 108L146 134" stroke-width="2.5" fill="none"/>','Fissura lobar principal (aponta para a vesícula)',[120,124],'s'),
+ S('fluid',C.vein,'<ellipse cx="160" cy="142" rx="28" ry="9"/>','Veia porta',[166,142])]},
+ascite:{f:'fan',items:[
+ S('fluid',C.fluidB,'<rect width="240" height="180"/>','Ascite (líquido livre)',[60,130]),
+ S('tissue',C.liver,'<path d="M0 0H200Q160 50 100 70Q60 84 0 90Z"/>','Fígado',[60,36]),
+ S('dark',C.bowel,'<circle cx="104" cy="128" r="18"/><circle cx="148" cy="116" r="15"/><circle cx="186" cy="146" r="19"/>','Alças intestinais (flutuando)',[148,116])]},
+tvp:{f:'lin',items:[
+ S('fat',C.skin,top(40,4),'Pele e subcutâneo',[200,20]),
+ S('muscle',C.muscle,'<path d="M-4 116 Q50 106 100 114 Q150 124 244 110 V184 H-4Z"/>','Músculos',[200,150]),
+ S('bright','#e0c27a','<path d="M-4 42 Q60 38 120 42 T244 42" stroke-width="2" fill="none"/>','Fáscia',[20,48],'s'),
+ S('bright',C.nerve,'<ellipse cx="42" cy="84" rx="12" ry="7"/>','Nervo femoral (mais lateral)',[42,84]),
+ S('fluid',C.art,'<circle cx="92" cy="84" r="14"/>','Artéria femoral comum',[92,84]),
+ S('bright',null,'<circle cx="92" cy="84" r="14" stroke-width="3" fill="none"/>','Parede grossa da artéria',[110,70],'s'),
+ S('fluid',C.vein,'<ellipse cx="154" cy="88" rx="24" ry="16"/>','Veia femoral comum (mais medial)',[154,88])]},
+joelho:{f:'lin',items:[
+ S('fat',C.skin,top(26,3),'Pele e subcutâneo',[60,13]),
+ S('fat',C.tendon,'<path d="M0 28L176 32L176 46L0 44Z"/>','Tendão do quadríceps',[90,38]),
+ S('fat',C.fat,'<path d="M20 48Q110 44 186 52L186 68Q110 64 20 70Z"/>','Gordura suprapatelar',[60,58]),
+ S('fluid',C.fluidB,'<path d="M20 72Q110 68 192 74L192 79Q110 75 20 79Z"/>','Recesso suprapatelar (fino quando normal)',[150,76]),
+ S('fat',C.fat,'<path d="M10 82Q110 80 200 86L200 100Q110 96 10 100Z"/>','Gordura pré-femoral',[60,91]),
+ S('shadow',null,'<path d="M0 104Q120 98 206 110V180H0Z"/>','Sombra do osso',[100,150]),
+ S('bright',C.bone,'<path d="M0 104Q120 98 206 110" stroke-width="4" fill="none"/>','Fêmur (cortical)',[140,110],'s'),
+ S('shadow',null,'<path d="M208 50 Q226 56 244 50 V184 H212Z"/>',null),
+ S('bright',C.bone,'<ellipse cx="226" cy="40" rx="20" ry="14"/>','Patela',[222,40])]},
+partes:{f:'lin',items:[
+ S('fat',C.fat,bd(12,94,3),'Tecido subcutâneo (gordura em lóbulos)',[60,40]),
+ S('bright','#e0c27a','<path d="M0 34Q60 30 120 38T240 32M0 56Q80 50 150 60T240 54M0 76Q70 72 130 80T240 74" stroke-width="1.5" fill="none"/>','Septos fibrosos entre os lóbulos',[190,58],'s'),
+ S('bright','#e9b99a',top(13,2),'Pele (epiderme e derme)',[200,7]),
+ S('muscle',C.muscle,'<path d="M-4 94 Q60 90 120 94 T244 94 V184 H-4Z"/>','Músculo',[60,140]),
+ S('bright',null,'<path d="M-4 118 Q60 112 120 118 T244 116M-4 138 Q60 132 120 138 T244 136M-4 160 Q60 154 120 160 T244 158" stroke-width="1" opacity=".5" fill="none"/>','Fibras musculares',[180,136],'s'),
+ S('bright','#e0c27a','<path d="M-4 94 Q60 90 120 94 T244 94" stroke-width="2.5" fill="none"/>','Fáscia muscular',[120,93],'s')]},
+tireoide:{f:'lin',items:[
+ S('fat',C.skin,top(16,2),'Pele e subcutâneo',[120,8]),
+ S('muscle',C.muscle,'<ellipse cx="30" cy="40" rx="28" ry="12"/><ellipse cx="210" cy="40" rx="28" ry="12"/>','Esternocleidomastoideo',[30,40]),
+ S('muscle',C.muscle,'<path d="M60 18Q120 14 180 18L180 30Q120 26 60 30Z"/>','Músculos infra-hioideos',[120,23]),
+ S('tissue',C.thy,'<path d="M40 60Q60 34 100 40Q120 46 140 40Q180 34 200 60Q206 96 176 104Q150 104 140 74Q120 64 100 74Q90 104 64 104Q34 96 40 60Z"/>','Tireoide (lobos e istmo)',[64,74]),
+ S('air',null,'<path d="M100 76 Q120 70 140 76 L150 184 H90Z"/>','Sombra/reverberação do ar',[120,140]),
+ S('bright',C.trach,'<path d="M96 76Q120 60 144 76" stroke-width="4" fill="none"/>','Traqueia (anel de cartilagem)',[120,68],'s'),
+ S('fluid',C.art,'<circle cx="24" cy="88" r="11"/><circle cx="216" cy="88" r="11"/>','Artéria carótida',[24,88]),
+ S('fluid',C.vein,'<ellipse cx="14" cy="64" rx="10" ry="6"/><ellipse cx="226" cy="64" rx="10" ry="6"/>','Veia jugular interna',[14,64]),
+ S('dark',C.eso,'<ellipse cx="160" cy="108" rx="12" ry="8"/>','Esôfago (parece nódulo)',[160,108])]},
+gest:{f:'fan',items:[
+ S('muscle',C.muscle,top(22,4),'Parede abdominal',[40,12]),
+ S('fluid',C.bladder,'<path d="M40 28H220Q224 60 200 70Q140 80 60 66Q36 56 40 28Z"/>','Bexiga cheia (janela)',[140,46]),
+ S('tissue',C.uterus,'<ellipse cx="116" cy="114" rx="78" ry="38" transform="rotate(8 116 114)"/>','Útero (miométrio)',[60,112]),
+ S('tissue',C.uterus,'<path d="M186 132Q206 146 224 166" stroke-width="12" fill="none"/>','Colo do útero',[214,152],'s'),
+ S('fluid',C.fluidB,'<ellipse cx="112" cy="112" rx="26" ry="18"/>','Saco gestacional',[100,108]),
+ S('bright',C.gsring,'<ellipse cx="112" cy="112" rx="26" ry="18" stroke-width="3" fill="none"/>','Reação decidual (anel brilhante)',[140,98],'s'),
+ S('bright','#f2c94c','<circle cx="122" cy="116" r="5" stroke-width="2" fill="none"/>','Vesícula vitelínica',[122,116],'s')]}
+};
+const hx=h=>{h=h.replace('#','');return [0,2,4].map(i=>parseInt(h.substr(i,2),16))};
+const mix=(h,t,k)=>'#'+hx(h).map(v=>Math.round(v+(t-v)*k).toString(16).padStart(2,'0')).join('');
+let gcount=0;
+function scrSVG(id,mode,alt){
+ const d0=SCR[id];if(!d0)return '';const d=alt?{...d0,items:altItems(id)}:d0;
+ const uid='s'+id+mode+(alt?'x':'')+(gcount++);
+ const clip=d.f==='fan'?`<path d="${fanClip}"/>`:'<rect x="8" y="6" width="224" height="168" rx="4"/>';
+ const anat=mode==='anat';
+ let n=0,shapes='',badges='',defs='',gi=0;
+ d.items.forEach(it=>{
+  const col=anat?it.c:(it.e?E[it.e]:null);
+  if(col){
+   if(anat){
+    if(it.k==='s')shapes+=`<g stroke="${col}" stroke-linecap="round">${it.s}</g>`;
+    else{const g=uid+'g'+(gi++);defs+=`<radialGradient id="${g}" cx="45%" cy="38%" r="70%"><stop offset="0" stop-color="${mix(col,255,.32)}"/><stop offset=".65" stop-color="${col}"/><stop offset="1" stop-color="${mix(col,0,.22)}"/></radialGradient>`;
+     shapes+=`<g fill="url(#${g})" stroke="${mix(col,0,.35)}" stroke-width=".8" stroke-linejoin="round">${it.s}</g>`;}
+   }else{
+    shapes+=it.k==='s'?`<g stroke="${col}" stroke-linecap="round">${it.s}</g>`:`<g fill="${col}">${it.s}</g>`;
+   }
+  }
+  if(it.l){n++;
+   const show=anat?!!it.c:!!it.e;
+   if(show)badges+=`<g><circle cx="${it.at[0]}" cy="${it.at[1]}" r="7" fill="${anat?'#10191b':'#ffffff'}" stroke="${anat?'#fff':'#10191b'}" stroke-width="1"/><text x="${it.at[0]}" y="${it.at[1]+.5}" text-anchor="middle" dominant-baseline="central" font-size="8.5" font-weight="700" font-family="IBM Plex Mono,monospace" fill="${anat?'#fff':'#10191b'}">${n}</text></g>`;
+  }
+ });
+ const mx=d.mk==='r'?224:16;
+ if(anat){
+  defs+=`<radialGradient id="${uid}bg" cx="50%" cy="30%" r="80%"><stop offset="0" stop-color="#fbf1e8"/><stop offset="1" stop-color="#ead6c4"/></radialGradient>`;
+  return `<svg viewBox="0 0 240 180" role="img" aria-label="Esquema anatômico do corte"><defs><clipPath id="${uid}c">${clip}</clipPath>${defs}</defs><rect width="240" height="180" rx="12" fill="#efe3d8"/><g clip-path="url(#${uid}c)"><rect width="240" height="180" fill="url(#${uid}bg)"/>${shapes}</g><g fill="none" stroke="#b9a593" stroke-width="1"><path d="${d.f==='fan'?fanClip:'M8 6H232V174H8Z'}"/></g>${badges}<circle cx="${mx}" cy="14" r="4.5" fill="#4fd1c5"/></svg>`;
+ }
+ // tela: textura de ultrassom (speckle), bordas suaves e perda com a profundidade
+ defs+=`<filter id="${uid}f" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceGraphic" stdDeviation=".9" result="b"/><feTurbulence type="fractalNoise" baseFrequency="1.1 .55" numOctaves="2" seed="${7+id.length}" result="n"/><feColorMatrix in="n" type="saturate" values="0" result="g"/><feComposite in="b" in2="g" operator="arithmetic" k1="1.9" k2=".12" k3="0" k4="0" result="sp"/><feComposite in="sp" in2="SourceAlpha" operator="in"/></filter><linearGradient id="${uid}d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>`;
+ return `<svg viewBox="0 0 240 180" role="img" aria-label="Como aparece na tela"><defs><clipPath id="${uid}c">${clip}</clipPath>${defs}</defs><rect width="240" height="180" rx="12" fill="#06080a"/><g clip-path="url(#${uid}c)"><g filter="url(#${uid}f)"><rect width="240" height="180" fill="#2d333b"/>${shapes}</g><rect width="240" height="180" fill="url(#${uid}d)"/></g>${badges}<circle cx="${mx}" cy="14" r="4.5" fill="#4fd1c5"/><text x="${d.mk==='r'?14:226}" y="172" text-anchor="${d.mk==='r'?'start':'end'}" font-size="7" fill="#7f8a94" font-family="IBM Plex Mono,monospace">${d.f==='fan'?'16 cm':'5 cm'}</text></svg>`;
+}
+function scrKey(id,alt){
+ const its=alt?altItems(id):SCR[id].items;let n=0;
+ return its.filter(it=>it.l).map(it=>{n++;const sw=it.c||'transparent';return `<li><span class="sw" style="background:${sw}">${n}</span><span>${it.l}${!it.c?' <span class="art">(só na tela: artefato ou medida)</span>':''}${!it.e&&!alt?' <span class="art">(não aparece no normal)</span>':''}</span></li>`}).join('');
+}
+
+
+/* ================= versões alteradas (desenhos originais, baseados nas descrições dos livros) ================= */
+const FLU='#9fd3ee';
+const ALT={
+pulmao:{t:'Linhas B (síndrome intersticial)',hide:['Linhas A (eco repetido da pleura)'],add:[
+ S('bright',FLU,'<path d="M92 57 L90 184M120 56 L122 184M150 57 L153 184" stroke-width="7" stroke-linecap="round" opacity=".8" fill="none"/>','Linhas B: ≥ 3 raios da pleura até o fundo (septos com líquido)',[150,120],'s')]},
+plax:{t:'Derrame pericárdico',hide:['Pericárdio'],add:[
+ S('fluid',FLU,'<path d="M24 124 Q100 128 166 124 Q200 126 236 128 L236 140 Q120 136 18 144Z"/>','Derrame pericárdico: faixa preta atrás do VE',[60,134]),
+ S('bright',C.peri,'<path d="M16 146Q120 138 236 141" stroke-width="3" fill="none"/>','Pericárdio afastado',[140,146],'s')],
+ note:'O derrame passa à frente da aorta descendente; derrame pleural ficaria atrás dela.'},
+psax:{t:'VE em "D" (sobrecarga de VD)',hide:['VD (meia-lua)','Miocárdio do VE','Cavidade do VE','Músculos papilares',null],add:[
+ S('fluid',C.rv,'<path d="M36 112 Q28 40 108 32 Q156 32 168 52 Q126 54 104 66 L100 128 Q66 134 36 112Z"/>','VD aumentado',[64,72]),
+ S('tissue',C.myo,'<path d="M96 64 Q152 52 168 98 Q166 146 124 148 Q92 148 90 108 Z"/>','Miocárdio do VE',[160,124]),
+ S('fluid',C.lv,'<path d="M104 74 L104 126 Q136 140 154 100 Q148 66 104 74Z"/>','Septo reto: VE em "D"',[128,100])]},
+a4c:{t:'VD dilatado (VD ≥ VE)',hide:['VD'],add:[
+ S('fluid',C.rv,'<ellipse cx="86" cy="80" rx="30" ry="50" transform="rotate(18 86 80)"/>','VD dilatado, maior que o VE',[82,80])]},
+sub:{t:'Derrame pericárdico',hide:['Pericárdio'],add:[
+ S('fluid',FLU,'<path d="M18 82 Q120 58 234 52 L230 66 Q120 74 38 96Z"/>','Derrame: faixa preta entre fígado e VD',[120,70]),
+ S('bright',C.peri,'<path d="M14 76Q120 50 232 44" stroke-width="3" fill="none"/>','Pericárdio afastado',[190,44],'s')],
+ note:'Com VD colabando na diástole e VCI larga, pense em tamponamento.'},
+vci:{t:'VCI larga, sem colapso',hide:['VCI (veia cava inferior)'],add:[
+ S('fluid',C.vein,'<path d="M30 80Q120 74 230 82L230 122Q120 116 30 122Z"/>','VCI > 2,1 cm que não colaba ao fungar',[170,102]),
+ S('bright',null,'<path d="M150 80 V118M145 80H155M145 118H155" stroke="#4fd1c5" stroke-width="2" fill="none"/>','Medida',[164,124],'s')]},
+fqsd:{t:'Líquido livre no Morison',hide:['Espaço de Morison: o líquido aparece aqui'],add:[
+ S('fluid',FLU,'<path d="M84 96 Q120 74 206 79 Q208 88 200 91 Q130 88 92 106Z"/>','Líquido entre fígado e rim',[150,84]),
+ S('fluid',FLU,'<path d="M58 146 L86 110 L96 126Z"/>','Líquido na ponta do fígado',[80,128])]},
+fqse:{t:'Líquido subfrênico',hide:['Espaço subfrênico: o líquido começa aqui'],add:[
+ S('fluid',FLU,'<path d="M44 28 Q28 70 46 104 L58 98 Q42 70 56 32Z"/>','Líquido entre baço e diafragma',[50,64])]},
+fpel:{t:'Líquido livre na pelve',hide:['Fundo de saco: o líquido aparece aqui'],add:[
+ S('fluid',FLU,'<path d="M74 130 Q120 172 168 130 Q164 150 120 160 Q80 152 74 130Z"/>','Líquido atrás do útero (fundo de saco)',[150,150])]},
+aorta:{t:'Aneurisma com trombo',hide:['Aorta'],add:[
+ S('tissue','#c9a27e','<circle cx="148" cy="108" r="30"/>','Trombo mural (entra na medida)',[170,86]),
+ S('fluid',C.art,'<circle cx="153" cy="104" r="17"/>','Luz da aorta',[153,104]),
+ S('bright',null,'<path d="M118 108 H178" stroke="#4fd1c5" stroke-width="2" stroke-dasharray="3 2" fill="none"/>','Medida de parede externa a parede externa (≥ 3 cm)',[118,124],'s')]},
+rim:{t:'Hidronefrose moderada',add:[
+ S('fluid',FLU,'<path d="M110 106 Q140 92 170 100 Q150 106 140 110 Q122 114 110 106Z"/><circle cx="118" cy="92" r="8"/><circle cx="150" cy="89" r="8"/><circle cx="172" cy="108" r="8"/><circle cx="130" cy="119" r="7"/>','Pelve e cálices dilatados ("pata de urso")',[150,89])]},
+bexiga:{t:'Retenção urinária',hide:['Bexiga','Útero ou próstata','Medidas: largura e altura'],add:[
+ S('fluid',C.bladder,'<path d="M40 46 Q38 28 80 30 Q120 34 160 30 Q202 28 200 50 Q204 100 190 134 Q170 160 120 158 Q70 160 50 134 Q36 100 40 46Z"/>','Bexiga distendida',[120,90]),
+ S('bright',null,'<path d="M40 166 H200" stroke="#4fd1c5" stroke-width="2" fill="none"/>','Reforço posterior e medida',[204,166],'s')]},
+vesicula:{t:'Colecistite com cálculo',hide:['Parede (normal ≤ 3 mm)'],add:[
+ S('fluid',FLU,'<path d="M42 96 Q56 116 110 116 Q172 116 198 90 Q178 122 110 124 Q52 124 42 96Z"/>','Líquido ao redor da vesícula',[60,116]),
+ S('fat','#2e7d4a','<path d="M48 92Q58 60 120 62Q182 64 192 88Q172 106 110 106Q60 106 48 92Z" stroke-width="7" fill="none"/>','Parede espessada (> 3 mm)',[186,70],'s'),
+ S('shadow',null,'<path d="M140 101 L162 101 L172 184 L130 184Z"/>','Sombra acústica',[150,150]),
+ S('bright','#f2e2a0','<ellipse cx="151" cy="96" rx="11" ry="7"/>','Cálculo (branco, se move)',[151,96])]},
+ascite:{t:'Ascite complicada',add:[
+ S('bright',null,'<path d="M30 110 Q60 100 80 126M60 150 Q90 140 100 170M170 90 Q200 100 220 84" stroke-width="1.5" fill="none" opacity=".8"/><circle cx="50" cy="132" r="1.6"/><circle cx="76" cy="160" r="1.6"/><circle cx="200" cy="120" r="1.6"/>','Septos e pontos (debris)',[48,100],'s')],
+ note:'Septos, debris ou ecos no líquido: pense em infecção, sangue ou neoplasia.'},
+tvp:{t:'TVP: veia não colaba',add:[
+ S('dark','#8a6d9e','<ellipse cx="154" cy="88" rx="20" ry="12"/>','Trombo (cinza) dentro da veia',[154,88]),
+ S('bright',null,'<path d="M126 60 H182M154 46 V60M148 54 L154 60 L160 54" stroke="#4fd1c5" stroke-width="2" fill="none"/>','Comprimindo: a artéria deforma, a veia não some',[188,50],'s')]},
+joelho:{t:'Derrame articular',hide:['Recesso suprapatelar (fino quando normal)'],add:[
+ S('fluid',FLU,'<path d="M20 70 Q110 58 192 72 L194 90 Q110 84 20 92Z"/>','Recesso distendido: derrame separa as gorduras',[110,80])]},
+partes:{t:'Celulite com abscesso',add:[
+ S('fluid',FLU,'<path d="M0 30Q60 26 120 34T240 28M0 52Q80 46 150 56T240 50M0 72Q70 68 130 76T240 70" stroke-width="3" fill="none"/>','Líquido entre os lóbulos ("pedra de calçamento")',[30,52],'s'),
+ S('soft','#c9b28a','<path d="M72 40 Q100 24 140 34 Q172 44 160 70 Q140 86 104 82 Q70 80 66 60Z"/>','Abscesso: coleção escura com debris',[114,56]),
+ S('bright',null,'<path d="M76 86 L156 86 L160 94 L72 94Z" opacity=".45"/>','Reforço atrás da coleção',[176,90])]},
+tireoide:{t:'Nódulo suspeito',add:[
+ S('dark','#a9542a','<ellipse cx="68" cy="78" rx="13" ry="18"/>','Nódulo sólido, hipoecoico, mais alto que largo',[68,64]),
+ S('bright',null,'<circle cx="64" cy="72" r="1.4"/><circle cx="72" cy="84" r="1.4"/><circle cx="66" cy="88" r="1.2"/>','Microcalcificações (pontos brancos)',[96,104],'s')]},
+gest:{t:'Útero vazio + líquido livre',hide:['Saco gestacional','Reação decidual (anel brilhante)','Vesícula vitelínica'],add:[
+ S('fluid',FLU,'<path d="M150 146 Q190 150 236 136 L240 184 H130 Q134 160 150 146Z"/>','Líquido livre no fundo de saco',[200,160]),
+ S('bright','#f0d58a','<path d="M60 112 Q116 106 170 116" stroke-width="2" fill="none"/>','Endométrio sem saco gestacional',[100,104],'s')],
+ note:'β-hCG positivo, útero vazio e líquido livre: ectópica até prova em contrário.'}
+};
+function altItems(id){const d=SCR[id],a=ALT[id];if(!a)return d.items;const hid=new Set(a.hide||[]);let skipNull=(a.hide||[]).includes(null);
+ const base=d.items.filter((it,i)=>{if(it.l&&hid.has(it.l))return false;if(!it.l&&skipNull&&i>0&&d.items[i-1].l&&hid.has(d.items[i-1].l))return false;return true});
+ return base.concat(a.add)}
+
+/* ================= pictogramas de movimento ================= */
+const MV={
+pos:['Posicionar','<rect x="8" y="12" width="16" height="10" rx="3" fill="currentColor"/><path d="M16 4v6" stroke="currentColor" stroke-width="2"/><path d="M12 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 28h24" stroke="currentColor" stroke-width="2"/>'],
+desl:['Deslizar','<rect x="10" y="10" width="12" height="9" rx="3" fill="currentColor"/><path d="M4 26h24M22 22l6 4-6 4" fill="none" stroke="currentColor" stroke-width="2"/>'],
+incl:['Inclinar','<g transform="rotate(-25 16 24)"><rect x="12" y="6" width="8" height="18" rx="3" fill="currentColor"/></g><path d="M4 28h24" stroke="currentColor" stroke-width="2"/><path d="M24 8a12 12 0 0 1 4 10" fill="none" stroke="currentColor" stroke-width="2"/>'],
+gir:['Girar','<rect x="12" y="8" width="8" height="16" rx="3" fill="currentColor"/><path d="M6 14a10 6 0 1 0 20 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 10l2 4-4 1" fill="none" stroke="currentColor" stroke-width="2"/>'],
+bal:['Balançar','<rect x="12" y="6" width="8" height="18" rx="3" fill="currentColor"/><path d="M5 18q-2-6 2-10M27 18q2-6-2-10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 28h24" stroke="currentColor" stroke-width="2"/>'],
+press:['Pressionar','<rect x="12" y="12" width="8" height="12" rx="3" fill="currentColor"/><path d="M16 2v8M12 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 28q12-6 24 0" fill="none" stroke="currentColor" stroke-width="2"/>'],
+resp:['Respirar','<path d="M10 6v8q-6 4-4 14h8V6zM22 6v8q6 4 4 14h-8V6z" fill="none" stroke="currentColor" stroke-width="2"/>'],
+app:['No app','<rect x="9" y="3" width="14" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 10h8M12 15h8M12 20h5" stroke="currentColor" stroke-width="2"/>'],
+olhar:['Observar','<path d="M2 16q14-14 28 0q-14 14-28 0z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="4" fill="currentColor"/>']
+};
+const mvIcon=k=>`<div class="mv"><svg viewBox="0 0 32 32" aria-hidden="true">${MV[k][1]}</svg><span>${MV[k][0]}</span></div>`;
+
+/* ================= fichas ================= */
+const REG={torax:'Tórax',abd:'Abdome',vasc:'Vascular e articulação',pele:'Pele e pescoço',obst:'Gestação inicial'};
+const W=[
+{id:'pulmao',reg:'torax',nome:'Pulmão (8 zonas)',perg:'Pneumotórax? Congestão? Pneumonia? Derrame?',
+ preset:'Lung',corte:'Longitudinal',marc:'para a cabeça',view:'torso',
+ probes:[{x:84,y:100,r:-90,t:'1',tx:-14,ty:3},{x:86,y:126,r:-90,t:'2',tx:-14,ty:3},{x:64,y:116,r:-90,t:'3',tx:-14,ty:3},{x:62,y:146,r:-90,t:'4',tx:-14,ty:3},{x:116,y:100,r:-90},{x:114,y:126,r:-90},{x:136,y:116,r:-90},{x:138,y:146,r:-90}],
+ onde:'4 zonas de cada lado: 1–2 anteriores (entre esterno e linha axilar anterior), 3–4 laterais (até a axilar posterior). Transdutor entre duas costelas.',
+ achar:[['pos','Preset Lung, profundidade 4–6 cm. Transdutor longitudinal, marcador para a cabeça, cruzando duas costelas.'],['olhar','Ache as duas costelas com sombra: entre elas, a linha branca logo abaixo é a pleura (o "morcego").'],['olhar','Fique parado e veja a pleura cintilar: é o deslizamento.'],['app','Modo M sobre a pleura: "praia" (normal) ou "código de barras" (sem deslizamento).'],['incl','Incline levemente até a pleura ficar mais brilhante: o feixe perpendicular mostra melhor linhas A e B.'],['app','Para contar linhas B, aumente a profundidade para 16–18 cm: elas devem chegar ao fundo da tela.'],['desl','Repita nas 8 zonas e conte quantas têm ≥ 3 linhas B.'],['desl','Para derrame: desça pela linha axilar posterior até o diafragma, profundidade 12–15 cm.']],
+ achados:[['Deslizamento pleural','Presente: pleura cintila','Ausente','Pneumotórax (se também sem linhas B)'],['Linhas horizontais (A)','Presentes','—','Ar normal sob a pleura (ou pneumotórax, se sem deslizamento)'],['Linhas verticais (B)','0–2 por zona','≥ 3 por zona (mesmo com linhas A visíveis)','Zona "molhada": difusas bilaterais = edema; focais = pneumonia/contusão'],['Distribuição das linhas B','—','Começam nas bases e laterais, bilaterais','Edema cardiogênico; só anteriores/superiores, poupando bases → pense em não cardiogênico'],['Acima do diafragma','Imagem em espelho do fígado/baço','Preto + coluna visível','Derrame pleural'],['Parênquima','Não se vê (ar)','Aspecto de fígado com pontos brancos','Consolidação (pneumonia, atelectasia)'],['Pontos brancos dentro da consolidação','—','Se movem com a respiração (broncograma dinâmico)','Favorece pneumonia em vez de atelectasia'],['Sobre o coração (esquerda anterior)','Coração batendo sob a pleura','—','Ver o coração batendo também exclui pneumotórax ali']],
+ cortes:[['≥ 3 linhas B em uma zona','zona positiva','volpicelli'],['Linhas B confluentes ocupando > 30% do espaço','zona positiva','bornemann'],['≥ 2 zonas positivas por lado, bilateral','síndrome intersticial difusa','volpicelli'],['Derrame: distância pleura–pulmão na base (cm) × 20','volume aproximado em mL','bornemann']],
+ bf:['Preset <b>Lung</b>.','<b>Contador automático de linhas B</b>: no preset Lung, em modo B. Use como apoio; confira contando você mesmo.','<b>Modo M</b> para praia × código de barras.','Grave um clipe de 3–6 s por zona para rever depois.'],
+ traps:['1 ou 2 linhas B nas bases são normais.','Linhas B dependem do ganho: ganho baixo esconde, ganho alto inventa.','Linhas curtas que não chegam ao fundo (linhas I/Z) não são linhas B.','Abaixo do diafragma, ar e líquido de alças imitam linhas B: confirme onde está.','DPOC grave, pleurodese, pneumonia muito inflamatória e intubação seletiva também tiram o deslizamento.','Não confunda a cortical da costela com a pleura; código de barras sozinho não fecha pneumotórax.','Ascite com diafragma elevado imita derrame pleural; pulmão hepatizado parece fígado.'],
+ imgs:['lung_seashore','lung_blines','lung_effusion'],refs:['volpicelli','blue','bornemann'],more:'https://www.thepocusatlas.com/pulmonary'},
+{id:'plax',reg:'torax',nome:'Paraesternal eixo longo',perg:'Derrame pericárdico? VE contrai bem? VD aumentado?',
+ preset:'Cardiac',corte:'Eixo longo do coração',marc:'para o ombro direito',view:'torso',
+ probes:[{x:112,y:112,r:-140}],onde:'3º–4º espaço intercostal esquerdo, colado ao esterno. Paciente em decúbito lateral esquerdo.',
+ achar:[['pos','Decúbito lateral esquerdo, braço esquerdo sob a cabeça. Preset Cardiac, profundidade ~16 cm.'],['pos','3º espaço, junto ao esterno, marcador para o ombro direito.'],['desl','Suba ou desça um espaço até o VE aparecer "deitado".'],['gir','Gire pouco até ver mitral e aórtica no mesmo plano.'],['bal','Centralize; ajuste a profundidade para ver a aorta descendente.']],
+ achados:[['Espaço pericárdico','Pericárdio colado','Faixa preta','Derrame (passa à frente da aorta descendente)'],['Folheto anterior da mitral','Quase toca o septo','Longe do septo','Função do VE reduzida'],['VD / Ao / AE','Calibres parecidos (1:1:1)','VD bem maior','Sobrecarga de VD'],['Paredes','Engrossam e se aproximam','Pouco movimento','Disfunção sistólica']],
+ cortes:[['EPSS > 7 mm','sugere FEVE reduzida','epss']],
+ bf:['Preset <b>Cardiac</b> (em pessoas maiores, <b>Cardiac Deep</b>, se o seu app tiver).','<b>Modo M</b> sobre o folheto anterior da mitral para medir o EPSS.','A imagem do app cardíaco põe o marcador à direita da tela: o ápice fica à esquerda.'],
+ traps:['Derrame pericárdico passa à frente da aorta descendente; derrame pleural fica atrás dela.','Gordura epicárdica (cinza, só anterior) não é derrame.','Não diagnostique sobrecarga de VD só pelo eixo longo: depende muito do ângulo. Confirme no apical.'],
+ imgs:['plax'],refs:['epss','bornemann'],more:'https://www.thepocusatlas.com/echocardiography-2'},
+{id:'psax',reg:'torax',nome:'Paraesternal eixo curto',perg:'Contração global? Septo achatado (VE em "D")?',
+ preset:'Cardiac',corte:'Eixo curto do coração',marc:'para o ombro esquerdo',view:'torso',
+ probes:[{x:112,y:112,r:-40}],onde:'Mesmo ponto do eixo longo; gire 90° no sentido horário.',
+ achar:[['pos','Obtenha o eixo longo e centralize o VE.'],['gir','Gire 90° no sentido horário sem deslizar: marcador para o ombro esquerdo.'],['incl','Incline para o ápice ou para a base até ver os dois músculos papilares.'],['olhar','O VE deve ficar redondo; se oval, ajuste a rotação.']],
+ achados:[['Forma do VE','Redondo ("donut")','Em "D" (septo reto)','Sobrecarga de VD: TEP, hipertensão pulmonar'],['Contração','Simétrica, vigorosa','Quase não muda de tamanho','Função muito reduzida'],['Segmentos','Todos espessam','Uma região parada','Isquemia/infarto (confirmar com eco formal)']],
+ cortes:[],bf:['Preset <b>Cardiac</b>.','Grave clipe para comparar com o eixo longo.'],
+ traps:['Corte oblíquo deixa o VE oval e simula alteração.','Respiração mexe o coração: grave na expiração.'],
+ imgs:[],refs:[],more:'https://www.thepocusatlas.com/echocardiography-2'},
+{id:'a4c',reg:'torax',nome:'Apical 4 câmaras',perg:'VD × VE? Função global? TAPSE?',
+ preset:'Cardiac',corte:'Quatro câmaras pelo ápice',marc:'para a esquerda do paciente',view:'torso',
+ probes:[{x:128,y:142,r:0}],onde:'No ictus (~5º espaço, linha hemiclavicular a axilar anterior). Na mulher, abaixo da mama.',
+ achar:[['pos','Decúbito lateral esquerdo. Palpe o ictus.'],['pos','Transdutor no ictus, apontando para o ombro direito, marcador para a esquerda (3 h).'],['desl','Deslize até o septo ficar vertical no centro da tela.'],['incl','Incline até ver as quatro câmaras e as duas valvas.'],['app','Modo M no anel tricúspide para o TAPSE.']],
+ achados:[['VD × VE','VD < 2/3 do VE; ápice é do VE','VD ≥ VE','VD dilatado: TEP, cor pulmonale'],['Anel tricúspide (TAPSE)','≥ 17 mm','< 17 mm','Disfunção de VD'],['Átrios','Proporcionais','Muito grandes','Sobrecarga crônica (valvopatia, FA)'],['Parede livre do VD','Fina','> 5 mm','Processo crônico (hipertensão pulmonar), não TEP agudo']],
+ cortes:[['TAPSE < 17 mm','disfunção sistólica do VD','ase'],['VD/VE ≥ 1','VD dilatado','ase']],
+ bf:['Preset <b>Cardiac</b>.','<b>Modo M</b> para o TAPSE.','Transdutor pequeno ajuda a ficar no espaço intercostal.'],
+ traps:['Transdutor alto demais encurta o VE e faz o VD parecer grande: desça um espaço.','Meça o VD no fim da diástole. O VD tem a banda moderadora e a tricúspide um pouco mais perto do ápice que a mitral.','VE dilatado disfarça VD dilatado.','Eco normal não exclui TEP.'],
+ imgs:['a4c'],refs:['ase','bornemann'],more:'https://www.thepocusatlas.com/echocardiography-2'},
+{id:'sub',reg:'torax',nome:'Subcostal',perg:'Derrame pericárdico? (melhor janela no plantão)',
+ preset:'Cardiac',corte:'Quatro câmaras pelo abdome',marc:'para a esquerda do paciente',view:'torso',
+ probes:[{x:100,y:160,r:0}],onde:'Logo abaixo do xifoide, transdutor quase deitado, apontando para o ombro esquerdo.',
+ achar:[['pos','Paciente deitado, joelhos dobrados. Preset Cardiac, profundidade 16–20 cm.'],['pos','Segure o transdutor por cima, quase paralelo à pele.'],['press','Pressione firme e aponte para o ombro esquerdo.'],['resp','Peça inspiração profunda: o coração desce.'],['desl','Gás no estômago? Deslize para a direita e use o fígado como janela.']],
+ achados:[['Pericárdio','Colado ao coração','Faixa preta ao redor','Derrame pericárdico'],['VD na diástole','Cheio, redondo','Colaba (afunda)','Tamponamento (com VCI larga)']],
+ cortes:[],bf:['Preset <b>Cardiac</b>; se o abdome for grande, <b>Abdomen</b> também serve.','Na mesma posição, gire para ver a VCI.'],
+ traps:['Gás no estômago esconde tudo: use o fígado como janela.','Derrame pequeno só posterior pode passar despercebido: olhe também o eixo longo.','Com pressão alta no VD (cor pulmonale), o VD pode não colabar mesmo em tamponamento.','Derrame pode não ser a causa dos sintomas: procure outras.','Suspeita de tamponamento: evite diurético (o paciente depende de pré-carga).'],
+ imgs:['sub'],refs:['bornemann'],more:'https://www.thepocusatlas.com/echocardiography-2'},
+{id:'vci',reg:'torax',nome:'Veia cava inferior',perg:'Pressão do AD baixa ou alta?',
+ preset:'Cardiac ou Abdomen',corte:'Longitudinal',marc:'para a cabeça',view:'torso',
+ probes:[{x:96,y:164,r:-90}],onde:'Do subcostal, gire com o marcador para a cabeça e deslize 1–2 cm para a direita do paciente.',
+ achar:[['pos','Comece no subcostal com o AD na tela.'],['gir','Gire 90°: marcador para a cabeça.'],['desl','Deslize um pouco para a direita do paciente até ver um tubo preto entrando no AD.'],['olhar','Confirme: recebe a veia hepática e atravessa o fígado.'],['app','Meça no fim da expiração, logo depois da entrada da veia hepática (cerca de 2 cm do AD); peça uma fungada (ou use modo M).'],['olhar','Difícil pelo subxifoide? Use a janela coronal pelo fígado (a mesma do Morison, mais anterior e alta).']],
+ achados:[['Diâmetro','≤ 2,1 cm','> 2,1 cm','Pressão do AD alta'],['Colapso ao fungar','> 50%','< 50%','Congestão, tamponamento, TEP, falência de VD']],
+ cortes:[['≤ 2,1 cm e colapso > 50%','PAD ~3 mmHg','ase'],['> 2,1 cm e colapso < 50%','PAD ~15 mmHg','ase']],
+ bf:['Preset <b>Cardiac</b> ou <b>Abdomen</b>.','<b>Modo M</b> atravessando a VCI mostra o colapso com a respiração.'],
+ traps:['A aorta pulsa, tem parede grossa, fica à esquerda e não entra no AD.','Medir fora do eixo longo dá diâmetro falsamente pequeno: mantenha o corte no meio do vaso.','Atletas têm VCI larga normal; ventilação mecânica muda tudo.','No TEP agudo a VCI muitas vezes não está dilatada.'],
+ imgs:['vci'],refs:['ase','bornemann2'],more:'https://www.thepocusatlas.com/echocardiography-2'},
+{id:'fqsd',reg:'abd',nome:'FAST: quadrante superior direito',perg:'Líquido livre? Derrame pleural direito?',
+ preset:'FAST ou Abdomen',corte:'Longitudinal (coronal)',marc:'para a cabeça',view:'abd',
+ probes:[{x:58,y:170,r:-95}],onde:'Linha axilar média, 8º–11º espaço à direita.',
+ achar:[['pos','Paciente deitado reto (sentado, o líquido migra para a pelve). Preset FAST ou Abdomen, profundidade 16–19 cm.'],['pos','Linha axilar média na altura do xifoide, marcador para a cabeça.'],['gir','Gire levemente (marcador para trás) para ficar entre as costelas.'],['incl','Varra o rim inteiro em leque.'],['desl','Desça até a ponta do fígado e suba até o diafragma.'],['gir','Sombras de costela atrapalhando? Gire o transdutor para encaixar no espaço intercostal.']],
+ achados:[['Fígado–rim','Encostados, sem faixa preta','Faixa preta','Líquido livre'],['Ponta do fígado','Sem líquido','Líquido em cunha','Líquido livre (local mais sensível)'],['Acima do diafragma','Espelho do fígado; coluna some acima do diafragma','Preto + coluna visível ("sinal da coluna")','Derrame pleural / hemotórax'],['Entre fígado e diafragma','Encostados','Faixa preta','Líquido peritoneal']],
+ cortes:[],bf:['Preset <b>FAST</b> (se tiver) ou <b>Abdomen</b>.','Grave um clipe varrendo de um lado ao outro do rim.'],
+ traps:['Olhar só o meio do rim perde o líquido que começa na ponta do fígado.','Vesícula e alças com líquido confundem: veja em dois planos.'],
+ imgs:[],refs:['fast','bornemann2'],more:'https://www.thepocusatlas.com/trauma-atlas'},
+{id:'fqse',reg:'abd',nome:'FAST: quadrante superior esquerdo',perg:'Líquido livre? Derrame pleural esquerdo?',
+ preset:'FAST ou Abdomen',corte:'Longitudinal (coronal)',marc:'para a cabeça',view:'abd',
+ probes:[{x:144,y:156,r:-85}],onde:'Mais alto e mais atrás que à direita: linha axilar posterior, 6º–9º espaço. Os dedos encostam na maca.',
+ achar:[['pos','Comece mais alto e mais atrás do que parece necessário.'],['pos','Dedos tocando a maca, marcador para a cabeça.'],['olhar','Ache o baço; o rim fica abaixo e atrás.'],['incl','Varra em leque e suba até o diafragma.']],
+ achados:[['Baço–diafragma','Encostados','Faixa preta','Líquido livre (começa aqui)'],['Baço–rim','Encostados','Faixa preta','Líquido livre']],
+ cortes:[],bf:['Preset <b>FAST</b> ou <b>Abdomen</b>.'],
+ traps:['Sem subir o bastante você vê só o rim e perde o líquido subfrênico.'],
+ imgs:[],refs:['fast'],more:'https://www.thepocusatlas.com/trauma-atlas'},
+{id:'fpel',reg:'abd',nome:'FAST: pelve',perg:'Líquido livre na pelve?',
+ preset:'FAST ou Abdomen',corte:'Transversal e longitudinal',marc:'para a direita do paciente',view:'abd',
+ probes:[{x:100,y:240,r:180}],onde:'Logo acima do púbis, angulado para os pés.',
+ achar:[['pos','Faça antes de sondar: bexiga cheia é a janela.'],['incl','Transversal: incline de cima para baixo.'],['gir','Gire para longitudinal (marcador para a cabeça).'],['incl','Varra da direita para a esquerda.'],['app','Baixe o ganho atrás da bexiga.']],
+ achados:[['Atrás da bexiga / útero','Sem faixa preta','Preto em ponta ou faixa','Líquido livre'],['Entre bexiga e útero','Nada','Faixa preta','Líquido livre (também acumula aqui)']],
+ cortes:[],bf:['Preset <b>FAST</b> ou <b>Abdomen</b>.','Diminua o ganho: o reforço atrás da bexiga esconde líquido.'],
+ traps:['Pouco líquido pode ser fisiológico na mulher em idade fértil.','Vesículas seminais e alças podem simular líquido.'],
+ imgs:[],refs:['fast'],more:'https://www.thepocusatlas.com/trauma-atlas'},
+{id:'aorta',reg:'abd',nome:'Aorta abdominal',perg:'Aneurisma (≥ 3 cm)?',
+ preset:'Abdomen',corte:'Transversal e longitudinal',marc:'para a direita do paciente',view:'abd',
+ probes:[{x:100,y:172,r:180}],extra:'<path d="M100 182V206" stroke="var(--acc)" stroke-width="2" stroke-dasharray="4 3"/>',onde:'Epigástrio, transversal; desça até o umbigo (bifurcação).',
+ achar:[['pos','Joelhos dobrados, de preferência em jejum. Preset Abdomen.'],['pos','Abaixo do xifoide, transversal: ache a vértebra (arco branco com sombra).'],['press','Pressão lenta e contínua para afastar o gás.'],['olhar','No alto, ache os ramos: tronco celíaco (forma de "gaivota") e artéria mesentérica superior logo abaixo.'],['desl','Desça de 1 a 2 cm por vez até a bifurcação, sem perder a aorta; meça onde parecer maior.'],['gir','Confirme em longitudinal.']],
+ achados:[['Diâmetro (parede externa a parede externa)','< 3 cm','≥ 3 cm','Aneurisma: US formal'],['Forma','Tubo regular','Dilatação localizada','Aneurisma'],['Ilíacas comuns','< 1,5 cm','> 1,5 cm','Aneurisma de ilíaca'],['Dor + hipotensão + aneurisma','—','—','Emergência']],
+ cortes:[['≥ 3 cm','aneurisma de aorta abdominal','uspstf'],['Ilíaca comum > 1,5 cm','aneurisma de ilíaca','bornemann2']],
+ bf:['Preset <b>Abdomen</b> (ou Aorta/Vesícula, se o seu app tiver).','<b>Doppler colorido</b> ajuda a separar aorta de VCI.'],
+ traps:['Meça a parede externa: trombo mural faz parte do aneurisma.','Corte oblíquo superestima: meça a 90° nos dois planos.','Quase todo aneurisma é abaixo das renais: só confie no exame se viu do celíaco/mesentérica até a bifurcação.','Rastreio (USPSTF): homens de 65–75 anos que já fumaram.'],
+ imgs:['aorta_n','aorta_aaa'],refs:['uspstf','bornemann2'],more:'https://www.thepocusatlas.com/aorta1'},
+{id:'rim',reg:'abd',nome:'Rim',perg:'Hidronefrose?',
+ preset:'Abdomen',corte:'Longitudinal (coronal)',marc:'para a cabeça',view:'abd',
+ probes:[{x:58,y:180,r:-100},{x:142,y:172,r:-80}],onde:'Flancos. Direito pelo fígado; esquerdo mais alto e atrás. Oblíquo entre as costelas.',
+ achar:[['pos','Direito: linha axilar anterior, 10º–11º espaço, usando o fígado como janela. Decúbito lateral ajuda em rins posteriores.'],['incl','Incline para trás: o rim é retroperitoneal.'],['pos','Esquerdo: mais alto (9º–10º espaço) e mais atrás, dedos encostando na maca.'],['gir','Gire até ver o rim inteiro no maior eixo; varra de um polo ao outro.'],['olhar','Compare com o outro rim e olhe a bexiga.']],
+ achados:[['Seio renal','Branco, sem preto','Preto dentro do seio','Hidronefrose'],['Grau','—','Leve: pelve; moderada: cálices em "pata de urso"; grave: córtex fino','Obstrução (litíase, se dor em cólica)'],['Ponto branco com sombra','—','Presente','Cálculo (dentro do rim costuma ser achado sem sintomas)'],['Espessura do córtex','> 1 cm','< 1 cm','Hidronefrose grave ou doença renal crônica'],['Tubo preto saindo da pelve','Não se vê','Presente, sem fluxo ao Doppler','Ureter dilatado']],
+ cortes:[['Córtex renal > 1 cm','normal','bornemann2']],bf:['Preset <b>Abdomen</b>.','<b>Doppler colorido</b> separa vaso de sistema coletor dilatado.'],
+ traps:['Bexiga muito cheia dilata os dois rins: reavalie após urinar.','Cistos parapiélicos imitam hidronefrose, mas não se comunicam.'],
+ imgs:['kid_hydro','kid_stone'],refs:['bornemann2'],more:'https://www.thepocusatlas.com/renal-gu',
+ ex:[['Rim normal','https://www.thepocusatlas.com/renal/mieoe51z86rvt3yw1npb3eaqvxe1t6'],['Pirâmides proeminentes: normal, não é hidronefrose','https://www.thepocusatlas.com/renal/medullary-pyramids'],['Doppler separa vaso de hidronefrose','https://www.thepocusatlas.com/renal/xmvknhmeegzfwvqzd69ppx8x1o8ujb'],['Hidronefrose moderada por cálculo','https://www.thepocusatlas.com/renal/moderate-hydronephrosis-from-nephrolithiasis'],['Cisto renal simples grande (armadilha)','https://www.thepocusatlas.com/renal/large-renal-cyst']]},
+{id:'bexiga',reg:'abd',nome:'Bexiga',perg:'Retenção? Resíduo pós-miccional?',
+ preset:'Bladder',corte:'Transversal e longitudinal',marc:'para a direita do paciente',view:'abd',
+ probes:[{x:100,y:236,r:180}],onde:'Suprapúbico, angulado para os pés.',
+ achar:[['pos','Cabeceira a 30°. Preset Bladder, transdutor acima do púbis, apontando para trás e para baixo.'],['app','Use o volume automático (Ações → Volume). Se não tiver, meça manualmente:'],['incl','Transversal: varra e congele a maior imagem; meça largura e altura.'],['gir','Gire 90° para longitudinal: maior imagem, meça o comprimento.']],
+ achados:[['Volume após urinar','< 100 mL','> 100 mL (> 300 mL: risco de dano renal)','Esvaziamento incompleto / retenção'],['Incontinência + resíduo alto','—','> 200 mL','Incontinência por transbordamento (não de esforço/urgência)'],['Parede e conteúdo','Lisa, preta','Cálculo, debris, sonda','Achado a investigar']],
+ cortes:[['Volume ≈ L × A × C × 0,75','fórmula preferida em POCUS (bexiga muito cheia: × 0,52)','bornemann2'],['Resíduo > 100 mL','anormal','bornemann2'],['Resíduo > 300 mL','risco de disfunção renal','bornemann2']],
+ bf:['Preset <b>Bladder</b>.','<b>Volume automático da bexiga</b>: no preset Bladder, Ações → Volume (calculado automaticamente).','Repita após a micção para o resíduo.'],
+ traps:['Ascite ou cisto de ovário simulam bexiga: confira forma e posição.','Resíduo alto contraindica iniciar anticolinérgico na bexiga hiperativa.'],
+ imgs:[],refs:['bfbladder','bornemann2'],more:'https://www.thepocusatlas.com/renal-gu',
+ ex:[['Cálculo na junção ureterovesical com ureter dilatado','https://www.thepocusatlas.com/renal/mc09brgkxu7ziwzpe35qwe7d80l1k5'],['Próstata aumentada','https://www.thepocusatlas.com/renal/prostate-carcinoma'],['Divertículos vesicais','https://www.thepocusatlas.com/renal/bladder-diverticula']]},
+{id:'vesicula',reg:'abd',nome:'Vesícula',perg:'Cálculo? Colecistite?',
+ preset:'Abdomen',corte:'Longitudinal e transversal',marc:'para a cabeça',view:'abd',
+ probes:[{x:76,y:164,r:-90}],onde:'Abaixo do rebordo costal direito, linha hemiclavicular.',
+ achar:[['pos','Jejum de 4–6 h, se possível. Decúbito dorsal ou lateral esquerdo.'],['resp','Inspiração profunda e segure: a vesícula desce.'],['desl','Varredura subcostal: comece abaixo do xifoide e deslize ao longo do rebordo até achar a "pera" preta.'],['pos','Não achou? Técnica "X-7": do xifoide, 7 cm para a lateral, entre as costelas.'],['olhar','Use a fissura lobar (linha branca) que aponta da veia porta para a vesícula.'],['gir','Veja em dois planos, do fundo ao colo.']],
+ achados:[['Conteúdo','Preto, homogêneo','Ponto branco com sombra que se move','Cálculo'],['Parede anterior','≤ 3 mm','> 3 mm','Colecistite (ou ascite, hepatite, pós-prandial)'],['Ao redor','Nada','Líquido','Colecistite'],['Dor ao pressionar com o transdutor','Não','Sim, só sobre a vesícula','Murphy ultrassonográfico'],['Ponto branco sem sombra','—','Fixo (pólipo) ou em camada (lama biliar)','Não é cálculo']],
+ cortes:[['Parede > 3 mm','espessada','acepgb']],
+ bf:['Preset <b>Abdomen</b> (ou Aorta/Vesícula, se o seu app tiver).','Decúbito lateral esquerdo traz a vesícula para baixo do rebordo.'],
+ traps:['Cálculo no colo some fácil: às vezes só a sombra aparece.','Meça a parede anterior: a posterior parece grossa pelo reforço acústico.','Parede grossa também aparece após comer, em IC, ascite, hepatite, pancreatite e DRC.','Murphy ultrassonográfico é menos confiável pela janela entre costelas.'],
+ imgs:['gb_stone','gb_chole'],refs:['acepgb','bornemann2'],more:'https://www.thepocusatlas.com/hepatobiliary-1'},
+{id:'ascite',reg:'abd',nome:'Ascite',perg:'Tem ascite? Onde puncionar?',
+ preset:'Abdomen',corte:'Longitudinal',marc:'para a cabeça',view:'abd',
+ probes:[{x:58,y:170,r:-95},{x:136,y:222,r:-30}],onde:'Comece no QSD (Morison). Para punção, fossa ilíaca esquerda, lateral ao músculo reto.',
+ achar:[['pos','Paciente semissentado (o líquido desce). Preset Abdomen.'],['desl','Varra os quatro quadrantes, as goteiras e a região suprapúbica, nos dois planos.'],['pos','Pouco líquido? Peça para sentar ou virar de lado e repita.'],['olhar','Para punção: maior bolsão, sem alça embaixo.'],['app','Doppler colorido no ponto escolhido para evitar a artéria epigástrica.']],
+ achados:[['Entre os órgãos','Sem líquido','Preto livre, alças flutuando','Ascite'],['Aspecto do líquido','—','Ecos, septos, debris','Infecção, sangue ou neoplasia']],
+ cortes:[],bf:['Preset <b>Abdomen</b>.','<b>Doppler colorido</b> antes de puncionar.'],
+ traps:['Bexiga cheia ou contraída e alças com líquido imitam ascite.','Atenção a alças flutuando perto da superfície no ponto de punção.','Ascite nova: paracentese diagnóstica (cerca de 15% não são de causa hepática).','Marque o ponto e puncione na mesma posição do paciente.'],
+ imgs:['ascites'],refs:['acepasc','bornemann2'],more:'https://www.thepocusatlas.com/hepatobiliary-1'},
+{id:'tvp',reg:'vasc',nome:'TVP: compressão em 2 pontos',perg:'A veia comprime totalmente?',
+ preset:'Vascular: Deep Vein',corte:'Transversal',marc:'para a direita do paciente',view:'leg',
+ probes:[{x:80,y:262,r:180,t:'1',ty:-10},{x:76,y:332,r:180,t:'2',ty:18}],onde:'1: virilha, da femoral comum até a bifurcação. 2: fossa poplítea (atrás do joelho).',
+ achar:[['pos','Paciente semissentado (enche as veias), perna em "rã": quadril e joelho fletidos, rotação externa. Preset vascular.'],['olhar','Virilha: ache nervo, artéria e veia (de fora para dentro: NAV).'],['press','Comprima até a artéria deformar: a veia deve sumir.'],['desl','Comece na junção com a safena magna e comprima a cada 1 cm até a bifurcação (femoral e femoral profunda).'],['pos','Fossa poplítea: a veia fica por cima da artéria ("pop on top"); comprima a cada 1 cm até as veias da perna se dividirem.']],
+ achados:[['Compressão da veia','Some por completo','Não colaba (artéria deforma)','TVP'],['Dentro da veia','Preto','Material cinza','Trombo (agudo pode ser preto)']],
+ cortes:[],bf:['Preset <b>Vascular</b> (veia profunda).','<b>Biplane</b>, se disponível, mostra os dois planos de uma vez.','<b>Doppler colorido</b> é opcional: o que decide é a compressão.'],
+ traps:['Trombo agudo pode ser preto e invisível: vale a compressão.','Os 2 pontos não avaliam a panturrilha: suspeita alta e exame negativo → repetir em ~1 semana ou US completo.'],
+ imgs:['dvt_fem'],refs:['bernardi','bornemann2'],more:'https://www.thepocusatlas.com/vascular'},
+{id:'joelho',reg:'vasc',nome:'Joelho e cisto de Baker',perg:'Derrame articular? Cisto de Baker? Rompeu?',
+ preset:'MSK',corte:'Longitudinal (recesso) e transversal (fossa poplítea)',marc:'para a cabeça',view:'leg',
+ probes:[{x:76,y:302,r:-90,t:'1',tx:-14,ty:3},{x:124,y:330,r:0,t:'2 (atrás)',ty:16}],onde:'1: logo acima da patela, joelho dobrado 20–30°. 2: fossa poplítea medial, paciente de bruços.',
+ achar:[['pos','Recesso: transdutor longitudinal logo acima da patela, sobre o tendão do quadríceps.'],['olhar','Procure a faixa preta entre as gorduras, acima do fêmur.'],['olhar','Compare com o outro joelho.'],['pos','Fossa poplítea: transversal no lado medial; ache o gastrocnêmio medial e o tendão do semimembranoso.'],['desl','Desça pela panturrilha procurando líquido em ponta.']],
+ achados:[['Recesso suprapatelar','Pouco líquido, linha fina','Bolsão preto separando as duas gorduras','Derrame articular'],['Ao comprimir e mexer o joelho','—','Muda de forma, sem fluxo ao Doppler','Derrame (sinovite espessa não muda e pode ter fluxo)'],['Fossa poplítea medial','Nada','Coleção em "C" com colo entre os tendões','Cisto de Baker'],['Panturrilha','Nada','Líquido em ponta descendo','Baker roto (imita TVP)']],
+ cortes:[],bf:['Preset <b>MSK</b>, profundidade ~3 cm.','<b>Doppler colorido</b> separa derrame de sinovite e cisto de vaso (aneurisma poplíteo).','Para puncionar: corte transversal, agulha pela lateral, no plano.'],
+ traps:['Baker roto imita TVP: faça sempre a compressão da poplítea.'],
+ imgs:['baker'],refs:['baker','bornemann2'],more:'https://www.thepocusatlas.com/msk'},
+{id:'partes',reg:'pele',nome:'Partes moles: celulite × abscesso',perg:'Tem coleção para drenar? Corpo estranho?',
+ preset:'MSK ou Small Organ',corte:'Dois planos',marc:'para a cabeça (longitudinal)',view:'leg',
+ probes:[{x:82,y:376,r:-90}],onde:'Sobre a área vermelha, nos dois planos. Compare com a pele normal ao lado.',
+ achar:[['pos','Profundidade 3–4 cm, muito gel, pouca pressão.'],['desl','Varra a área inteira nos dois planos.'],['press','Comprima de leve: conteúdo que se move = líquido.'],['app','Doppler colorido: sem fluxo no centro; borda pode ter fluxo.'],['olhar','Meça a coleção e a distância até a pele.']],
+ achados:[['Gordura subcutânea','Lóbulos com septos finos','Início: espessa e mais clara. Depois: faixas pretas entre os lóbulos ("pedra de calçamento")','Celulite ou edema (o US sozinho não separa)'],['Doppler','Pouco fluxo','Hiperemia','Favorece infecção'],['Coleção','—','Escura, borda irregular ou anel, reforço atrás, conteúdo que se move','Abscesso → drenar; veja se passa da fáscia ou atinge articulação'],['Linha branca com sombra/reverberação e halo escuro','—','Presente','Corpo estranho'],['Oval com centro branco e fluxo no hilo','—','Presente','Linfonodo: não drene']],
+ cortes:[],bf:['Preset <b>MSK</b> (ou <b>Small Organ</b>/partes moles).','<b>Doppler colorido</b> antes de qualquer punção.'],
+ traps:['Edema de outras causas também faz "pedra de calçamento".','Coleções podem ser mais fundas que o esperado: ajuste a profundidade.','Varra além da área vermelha: pode haver coleção fora dela.','Procure septos (loculações): mudam a forma de drenar.','Linfonodo e vaso não se drenam: Doppler antes.','Corpo estranho: madeira quase nunca aparece no raio-X; use muito gel ou água em superfícies irregulares e marque a pele.'],
+ imgs:[],refs:['abscess','bornemann2'],more:'https://www.thepocusatlas.com/soft-tissue'},
+{id:'tireoide',reg:'pele',nome:'Tireoide',perg:'Bócio? Nódulo cístico ou sólido?',
+ preset:'Small Organ',corte:'Transversal e longitudinal',marc:'para a direita do paciente',view:'neck',
+ probes:[{x:100,y:70,r:180}],onde:'Logo abaixo da cartilagem tireoide ("pomo"), transversal; depois longitudinal em cada lobo.',
+ achar:[['pos','Pescoço estendido, travesseiro sob os ombros.'],['olhar','Linha média: ache a traqueia (arco branco com sombra).'],['desl','Deslize para cada lado: lobo entre traqueia e carótida.'],['gir','Gire para longitudinal em cada lobo.'],['olhar','Peça para engolir: o esôfago se move.']],
+ achados:[['Textura','Homogênea, um pouco mais clara que o músculo','Heterogênea','Tireoidite, bócio multinodular'],['Tamanho do lobo','~2 × 2 × 4–6 cm; istmo < 0,5 cm','Maior','Bócio'],['Nódulo','—','Cístico (preto) ou sólido','Descrever local, tamanho nos 3 planos, forma e número'],['Sinais suspeitos','—','Sólido, hipoecoico, mais alto que largo, margem irregular, microcalcificações','US formal e PAAF conforme TI-RADS']],
+ cortes:[['Nódulo ≥ 1 cm em qualquer eixo','limiar usual para considerar biópsia (conforme o risco no TI-RADS)','bornemann2'],['Altura/largura > 1','"mais alto que largo": maior risco','bornemann2']],bf:['Preset <b>Small Organ</b> (ou vascular de carótida).','<b>Doppler colorido</b> separa vaso de nódulo cístico.'],
+ traps:['O esôfago, à esquerda, parece nódulo: peça para engolir.','Carótida e jugular parecem nódulos císticos: a jugular comprime e o Doppler mostra fluxo.','POCUS é triagem: a classificação é do exame formal.'],
+ imgs:[],refs:['tirads','bornemann2'],more:'https://www.thepocusatlas.com/'},
+{id:'gest',reg:'obst',nome:'Gestação intrauterina',perg:'A gestação está dentro do útero?',
+ preset:'OB 1 / GYN',corte:'Longitudinal e transversal',marc:'para a cabeça',view:'abd',
+ probes:[{x:100,y:236,r:-90}],onde:'Suprapúbico, com bexiga cheia.',
+ achar:[['pos','Cabeceira a 30°, bexiga cheia; transdutor acima do púbis. Preset de obstetrícia inicial.'],['olhar','Longitudinal: ache útero, colo e a linha do endométrio contínua até o saco.'],['incl','Transversal: varra de um lado ao outro.'],['olhar','Procure a vesícula vitelínica ou o embrião dentro do saco.'],['app','Batimento: modo M (não Doppler).'],['desl','Olhe o Morison em busca de líquido livre.']],
+ achados:[['Saco no útero','Com vesícula vitelínica ou embrião','Vazio, ou saco sem vesícula','Não confirma gestação intrauterina'],['Miométrio ao redor do saco','≥ 8 mm','< 8 mm','Suspeita de ectópica intersticial'],['Líquido livre (fundo de saco posterior)','Ausente ou mínimo','Presente','Com útero vazio: ectópica até prova em contrário'],['Massa ao lado do útero + líquido','—','Presente, sem gestação no útero','Ectópica até prova em contrário']],
+ cortes:[['Manto miometrial < 8 mm','suspeita de intersticial','acepob'],['β-hCG > 1.500 mUI/mL','~80% das gestações viáveis já visíveis (via transvaginal)','bornemann2'],['Embrião ≥ 7 mm (CCN)','batimento cardíaco deve ser visto; < 7 mm sem batimento → repetir em 7–14 dias','bornemann2']],
+ bf:['Preset de <b>obstetrícia inicial/ginecologia</b> (OB 1/GYN).','<b>Modo M</b> para o batimento cardíaco embrionário.'],
+ traps:['Pseudossaco (líquido central sem anel duplo nem vesícula) engana: aparece em ~10% das ectópicas.','Transabdominal vê o saco mais tarde que o transvaginal: útero vazio cedo não exclui gestação intrauterina.'],
+ imgs:['gs_yolk','gs_embryo'],refs:['acepob','bornemann2'],more:'https://www.thepocusatlas.com/obgyn'}
+];
+const WI=Object.fromEntries(W.map((w,i)=>[w.id,i]));
+
+/* mapa: pontos no corpo inteiro */
+const HOT=[
+{x:72,y:112,ws:['pulmao'],l:'Pulmão'},{x:114,y:118,ws:['plax','psax'],l:'Paraesternal'},{x:130,y:142,ws:['a4c'],l:'Apical'},
+{x:100,y:160,ws:['sub','vci'],l:'Subxifoide'},{x:60,y:172,ws:['fqsd','rim','ascite'],l:'Flanco direito'},{x:142,y:158,ws:['fqse','rim'],l:'Flanco esquerdo'},
+{x:78,y:160,ws:['vesicula'],l:'Rebordo direito'},{x:100,y:182,ws:['aorta'],l:'Epigástrio'},{x:100,y:236,ws:['fpel','bexiga','gest'],l:'Suprapúbico'},
+{x:134,y:222,ws:['ascite'],l:'Fossa ilíaca esquerda'},{x:80,y:262,ws:['tvp'],l:'Virilha'},{x:76,y:304,ws:['joelho','tvp'],l:'Joelho'},
+{x:82,y:376,ws:['partes'],l:'Pele'},{x:100,y:68,ws:['tireoide'],l:'Pescoço'}];
+
+/* referências */
+const R={
+volpicelli:'Volpicelli G et al. International evidence-based recommendations for point-of-care lung ultrasound. Intensive Care Med. 2012;38:577–591.',
+blue:'Lichtenstein DA, Mezière GA. Relevance of lung ultrasound in the diagnosis of acute respiratory failure: the BLUE protocol. Chest. 2008;134:117–125.',
+epss:'McKaigney CJ et al. E-point septal separation: a bedside tool for emergency physician assessment of left ventricular ejection fraction. Am J Emerg Med. 2014;32:493–497.',
+ase:'Rudski LG et al. Guidelines for the echocardiographic assessment of the right heart in adults (ASE). J Am Soc Echocardiogr. 2010;23:685–713.',
+fast:'ACEP. Ultrasound Guidelines: Emergency, Point-of-Care and Clinical Ultrasound Guidelines in Medicine. Ann Emerg Med. 2017;69:e27–e54.',
+uspstf:'US Preventive Services Task Force. Screening for abdominal aortic aneurysm. JAMA. 2019;322:2211–2218.',
+bernardi:'Bernardi E et al. Serial 2-point ultrasonography plus D-dimer vs whole-leg color-coded Doppler ultrasonography for suspected DVT. JAMA. 2008;300:1653–1659.',
+acepgb:'ACEP SonoGuide: Biliary ultrasound.',
+acepasc:'ACEP SonoGuide: Paracentesis.',
+baker:'Fritschy D et al. The popliteal cyst. Knee Surg Sports Traumatol Arthrosc. 2006;14:623–628.',
+abscess:'Subramaniam S et al. Point-of-care ultrasound for diagnosis of abscess in skin and soft tissue infections. Acad Emerg Med. 2016;23:1298–1306.',
+tirads:'Tessler FN et al. ACR Thyroid Imaging, Reporting and Data System (TI-RADS). J Am Coll Radiol. 2017;14:587–595.',
+acepob:'ACEP SonoGuide: Pregnancy.',
+bornemann:'Bornemann P, ed. Ultrasound for Primary Care. Wolters Kluwer; 2021. Caps. 8, 10–15 (coração e pulmão).',
+bornemann2:'Bornemann P, ed. Ultrasound for Primary Care. Wolters Kluwer; 2021. Caps. 5, 17, 21, 22, 27, 33, 35, 41, 42, 45, 46, 47 e 50.',
+bfbladder:'Butterfly Network. Auto Bladder Volume: quick card e especificações do iQ+ (butterflynetwork.com).'
+};
+const short=k=>R[k].split('.')[0];
+
+/* ================= views ================= */
+const IMG=window.IMGS||{};
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function vMapa(){
+ const hots=HOT.map((h,i)=>`<g class="hot" tabindex="0" role="button" aria-label="${h.l}: ${h.ws.map(id=>W[WI[id]].nome).join(', ')}" data-hot="${i}">${(()=>{const t=h.ws.map(id=>WI[id]+1).join('·'),wd=Math.max(15,t.length*6+8);return `<rect class="ring" x="${h.x-wd/2-2}" y="${h.y-9.5}" width="${wd+4}" height="19" rx="9.5"/><rect class="dot" x="${h.x-wd/2}" y="${h.y-7.5}" width="${wd}" height="15" rx="7.5"/><text x="${h.x}" y="${h.y}">${t}</text>`})()}</g>`).join('');
+ const leg=Object.keys(REG).map(r=>`<section><h3>${REG[r]}</h3><ul>${W.filter(w=>w.reg===r).map(w=>`<li><a class="wl" href="#w-${w.id}"><span class="num">${WI[w.id]+1}</span><span><b>${w.nome}</b><small>${w.perg}</small></span></a></li>`).join('')}</ul></section>`).join('');
+ return `<div class="wrap hero"><h1>Onde você vai pôr o transdutor?</h1><p>Toque num ponto do corpo para abrir a ficha; os números são os das fichas ao lado. Cada ficha mostra onde pôr, a anatomia do corte lado a lado com a tela, o passo a passo e o que muda quando está alterado.</p>
+ <div id="install" style="margin-top:12px"></div>
+ <div class="map"><div class="figure-map"><svg viewBox="0 0 200 440" role="img" aria-label="Mapa do corpo com as janelas de ultrassom">${silhouette}${hots}</svg><div class="chooser" id="chooser" aria-live="polite"></div></div><div class="legend">${leg}</div></div></div>`;
+}
+
+function vFicha(w){
+ const i=WI[w.id],prev=W[i-1],next=W[i+1];
+ const reals=w.imgs.map(k=>IMG[k]).filter(Boolean);
+ const tag=k=>k==='n'?'<span class="tag">Normal</span>':k==='x'?'<span class="tag x">Alterado</span>':'<span class="tag d">Real + anatomia</span>';
+ let b=0;const B=t=>`<div class="bh"><span class="n">${String(++b).padStart(2,'0')}</span><h2 style="font-size:22px">${t}</h2></div>`;
+ return `<div class="wrap">
+ <div class="fhead"><div class="crumbs"><a href="#mapa">← Mapa</a><span class="mono mut">${REG[w.reg]} · ficha ${i+1}/${W.length}</span></div>
+ <h1>${w.nome}</h1><p class="q">${w.perg}</p>
+ <div class="chips"><span class="chip bf"><span class="mono">Preset Butterfly</span><b>${w.preset}</b></span><span class="chip"><span class="mono">Corte</span>${w.corte}</span><span class="chip"><span class="mono">Marcador</span>${w.marc}</span></div></div>
+
+ <section class="blk">${B('Onde pôr')}<div class="where"><div>${bodySVG(w.view,w.probes,w.extra)}</div><div class="facts">
+ <div class="fact"><span class="mono">Local</span><span>${w.onde}</span></div>
+ <div class="fact"><span class="mono">Corte</span><span>${w.corte}</span></div>
+ <div class="fact"><span class="mono">Marcador</span><span>${w.marc}. No desenho, o ponto branco do transdutor é o marcador.</span></div>
+ <div class="fact"><span class="mono">Pergunta</span><span>${w.perg}</span></div></div></div></section>
+
+ ${SCR[w.id]?`<section class="blk">${B('Anatomia ↔ tela')}<p class="note" style="margin-top:-4px">Os números são os mesmos nos dois desenhos. Use o botão para ver a versão alterada. Topo = pele, embaixo = profundo. O ponto verde-água marca o lado do marcador.</p>${ALT[w.id]?`<div class="seg sv" role="group" aria-label="Ver normal ou alterado"><button type="button" data-sv="n" aria-pressed="true">Normal</button><button type="button" data-sv="x" aria-pressed="false">Alterado: ${ALT[w.id].t}</button></div>`:''}<div data-svp="n"><div class="pair"><div class="panel"><span class="mono">O corte, em anatomia</span>${scrSVG(w.id,'anat')}</div><div class="panel"><span class="mono">Como aparece na tela</span>${scrSVG(w.id,'tela')}</div></div><ul class="key">${scrKey(w.id)}</ul></div>${ALT[w.id]?`<div data-svp="x" hidden><div class="pair"><div class="panel"><span class="mono">Alterado, em anatomia</span>${scrSVG(w.id,'anat',1)}</div><div class="panel"><span class="mono">Alterado, na tela</span>${scrSVG(w.id,'tela',1)}</div></div><ul class="key">${scrKey(w.id,1)}</ul>${ALT[w.id].note?`<p class="note" style="margin-top:10px">${ALT[w.id].note}</p>`:''}</div>`:''}</section>`:''}
+
+ ${reals.length||w.ex?`<section class="blk">${B('Imagens reais')}${reals.length?`<div class="reals">${reals.map(r=>`<figure><div class="ri">${r.clip?`<video src="img/${r.clip}" autoplay muted loop playsinline width="${r.w}" height="${r.h}" aria-label="${esc(r.alt)}"></video>`:`<img src="img/${r.file}" alt="${esc(r.alt)}" width="${r.w}" height="${r.h}" loading="lazy">`}${(r.labels||[]).map((l,k)=>`<span class="lb" style="left:${l[0]}%;top:${l[1]}%">${k+1}</span>`).join('')}</div><figcaption>${tag(r.kind)}${esc(r.cap)}${(r.labels||[]).length?`<ol class="lbk">${r.labels.map(l=>`<li>${esc(l[2])}</li>`).join('')}</ol>`:''}${r.note?`<span class="rn">${esc(r.note)}</span>`:''}<span class="cred">${esc(r.author)} · ${esc(r.license)} · <a href="${r.page}" target="_blank" rel="noopener">Wikimedia Commons</a></span></figcaption></figure>`).join('')}</div>`:''}${w.ex?`<h3 style="margin-top:14px">Exemplos no The POCUS Atlas</h3><ul class="links">${w.ex.map(e=>`<li><a href="${e[1]}" target="_blank" rel="noopener">${e[0]}</a></li>`).join('')}</ul>`:''}<p class="note" style="margin-top:10px"><a href="${w.more}" target="_blank" rel="noopener">Mais clipes reais desta janela no The POCUS Atlas →</a></p></section>`:`<section class="blk">${B('Imagens reais')}<p class="note">Ainda sem imagem livre confiável desta janela. <a href="${w.more}" target="_blank" rel="noopener">Ver clipes no The POCUS Atlas →</a></p></section>`}
+
+ <section class="blk">${B('Passo a passo')}<ol class="steps">${w.achar.map(s=>`<li>${mvIcon(s[0])}<span>${s[1]}</span></li>`).join('')}</ol></section>
+
+ <section class="blk">${B('Normal × alterado')}<div class="tw"><table class="stack"><thead><tr><th>Achado</th><th>Normal</th><th>Alterado</th><th>O que significa</th></tr></thead><tbody>${w.achados.map(r=>`<tr><td>${r[0]}</td><td class="n" data-l="Normal">${r[1]}</td><td class="a" data-l="Alterado">${r[2]}</td><td data-l="Significa">${r[3]}</td></tr>`).join('')}</tbody></table></div></section>
+
+ ${w.cortes.length?`<section class="blk">${B('Valores de corte')}<ul class="cut">${w.cortes.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span>${c[2]?`<a class="src" href="#fontes" data-ref="${c[2]}">${short(c[2])}</a>`:''}</li>`).join('')}</ul></section>`:''}
+
+ <section class="blk">${B('No Butterfly iQ+')}<div class="bfbox"><ul>${w.bf.map(x=>`<li>${x}</li>`).join('')}</ul><p class="note">Nomes de presets e ferramentas como aparecem no app Butterfly; podem variar com a versão do app e o plano.</p></div></section>
+
+ <section class="blk">${B('Armadilhas')}<ul class="traps">${w.traps.map(t=>`<li>${t}</li>`).join('')}</ul>${w.refs.length?`<p class="note" style="margin-top:10px">Fontes: ${w.refs.map(r=>`<a href="#fontes" data-ref="${r}">${short(r)}</a>`).join(' · ')}</p>`:''}</section>
+
+ <nav class="pn" aria-label="Outras fichas">${prev?`<a href="#w-${prev.id}"><span>← Anterior</span>${prev.nome}</a>`:''}${next?`<a class="next" href="#w-${next.id}"><span>Próxima →</span>${next.nome}</a>`:''}</nav>
+ </div>`;
+}
+
+function vBasico(){
+ const mv=['pos','desl','incl','gir','bal','press'].map(k=>`<div><svg viewBox="0 0 32 32" aria-hidden="true">${MV[k][1]}</svg><b>${MV[k][0]}</b><span class="mut">${{pos:'pôr na janela',desl:'mover pela pele',incl:'varrer em leque',gir:'trocar eixo longo/curto',bal:'centralizar no plano',press:'afastar gás, comprimir veia'}[k]}</span></div>`).join('');
+ return `<div class="wrap hero"><h1>O básico, no Butterfly</h1><p>Um transdutor só, que imita linear, convexo e setorial conforme o preset. Os ajustes ficam na tela do app.</p>
+ <div class="cards">
+ <div class="card"><h3>Escolha o preset, não o transdutor</h3><ul>
+ <li><b>Lung</b>: pleura e pulmão.</li><li><b>Cardiac</b>: coração e VCI.</li><li><b>Abdomen / FAST</b>: fígado, rins, aorta, vesícula, líquido livre.</li><li><b>Bladder</b>: bexiga, com volume automático.</li><li><b>Vascular</b>: TVP.</li><li><b>MSK / Small Organ</b>: joelho, pele, tireoide.</li><li><b>OB / GYN</b>: gestação inicial.</li></ul>
+ <p class="note" style="margin-top:8px">O preset muda frequência, profundidade e formato da imagem. Nomes podem variar com a versão do app.</p></div>
+ <div class="card"><h3>Orientação</h3><ul>
+ <li>O <b>marcador</b> do transdutor corresponde ao <b>ponto</b> na tela.</li>
+ <li>Na dúvida, encoste o dedo num lado do transdutor com gel e veja de que lado a tela mexe.</li>
+ <li><b>Longitudinal</b>: marcador para a cabeça. <b>Transversal</b>: marcador para a direita do paciente.</li>
+ <li><b>Cardiac</b> põe o ponto à direita da tela; as fichas de coração seguem esse padrão.</li></ul></div>
+ <div class="card"><h3>Na tela do app</h3><ul>
+ <li><b>Profundidade</b>: alvo no centro, ocupando 2/3 da tela.</li>
+ <li><b>Ganho</b>: líquido preto, tecido cinza. "Neve" = ganho alto.</li>
+ <li><b>Modo M</b>: movimento numa linha (pleura, TAPSE, VCI, batimento fetal).</li>
+ <li><b>Doppler colorido</b>: vermelho/azul = direção do fluxo, não artéria ou veia.</li>
+ <li><b>Gravar clipe</b> para rever e mostrar a alguém.</li></ul></div>
+ <div class="card"><h3>Como ler cinza</h3><div class="greys">
+ <div><i style="background:#050607"></i><span><b>Preto (anecoico)</b>: líquido, sangue, urina, bile.</span></div>
+ <div><i style="background:#737b85"></i><span><b>Cinza</b>: órgãos sólidos (fígado, baço, músculo).</span></div>
+ <div><i style="background:#e9eef3"></i><span><b>Branco (hiperecoico)</b>: osso, pleura, cálculo, gás, gordura do seio renal.</span></div>
+ <div><i style="background:linear-gradient(#e9eef3 0 25%,#030405 25%)"></i><span><b>Sombra</b>: faixa preta atrás de osso ou cálculo.</span></div></div></div>
+ </div>
+ <h2 style="margin-top:28px">Seis movimentos</h2><p class="mut" style="margin-top:6px">Um de cada vez, devagar. Os mesmos ícones aparecem no passo a passo das fichas.</p>
+ <div class="moves" style="margin-top:12px">${mv}</div></div>`;
+}
+
+const FL=[
+{t:'Dispneia',h:`<div class="node q">Há deslizamento pleural?</div><div class="split"><div class="node x"><b>Não</b>Sem linhas B → pneumotórax provável. Ponto pulmonar confirma.</div><div class="node o"><b>Sim</b>Não é pneumotórax ali.</div></div><div class="down"></div><div class="node q">Padrão anterior?</div><div class="split"><div class="node x"><b>Linhas B difusas</b>Edema provável. Reforça: VCI larga, VE fraco.</div><div class="node x"><b>B focais / consolidação</b>Pneumonia provável.</div></div><div class="down"></div><div class="node q">Só linhas A: tem TVP?</div><div class="split"><div class="node x"><b>Sim</b>Pense em TEP.</div><div class="node o"><b>Não</b>Posterolateral: consolidação/derrame → pneumonia. Normal → DPOC/asma.</div></div>`,go:['pulmao','tvp','vci','plax']},
+{t:'Hipotensão',h:`<div class="node q">1. Bomba: como está o coração?</div><div class="split"><div class="node x"><b>Derrame + VD colabando</b>Tamponamento</div><div class="node x"><b>VD ≥ VE</b>TEP maciço?</div><div class="node o"><b>VE hiperdinâmico</b>Hipovolemia / sepse</div><div class="node x"><b>VE fraco</b>Cardiogênico</div></div><div class="down"></div><div class="node q">2. Tanque: VCI e líquido livre</div><div class="split"><div class="node o"><b>VCI fina, colaba</b>Provável resposta a volume; reavalie após cada bolus</div><div class="node x"><b>Líquido livre</b>Sangramento?</div></div><div class="down"></div><div class="node q">3. Canos: aorta e veias</div><div class="split"><div class="node x"><b>Aorta ≥ 3 cm</b>Aneurisma roto?</div><div class="node x"><b>TVP</b>Reforça TEP</div></div>`,go:['sub','vci','fqsd','aorta']},
+{t:'Perna inchada',h:`<div class="node q">Probabilidade clínica (Wells)</div><div class="down"></div><div class="node q">Compressão em 2 pontos: a veia colaba?</div><div class="split"><div class="node x"><b>Não</b>TVP: conduzir conforme protocolo.</div><div class="node o"><b>Sim, nos 2</b>Baixa prob. + D-dímero negativo → afasta. Alta → repetir em ~1 semana.</div></div><div class="down"></div><div class="node q">Outra causa?</div><div class="split"><div class="node x"><b>Coleção atrás do joelho</b>Baker (roto imita TVP)</div><div class="node o"><b>"Pedra de calçamento"</b>Celulite / edema</div></div>`,go:['tvp','joelho','partes']},
+{t:'Pele vermelha e quente',h:`<div class="node q">Há coleção?</div><div class="split"><div class="node x"><b>Sim, se move ao comprimir</b>Abscesso → drenar. Doppler: sem fluxo no centro.</div><div class="node o"><b>Não, só "pedra de calçamento"</b>Celulite → tratar clinicamente.</div></div><div class="down"></div><div class="node q">Antes de puncionar</div><div class="split"><div class="node x"><b>Oval, centro branco, fluxo</b>Linfonodo: não drene.</div><div class="node x"><b>Pulsátil / fluxo</b>Vaso: não puncione.</div></div>`,go:['partes']},
+{t:'Sangramento ou dor no 1º trimestre',h:`<div class="node q">β-hCG positivo. Saco com vesícula vitelínica ou embrião dentro do útero?</div><div class="split"><div class="node o"><b>Sim</b>Gestação intrauterina confirmada.</div><div class="node x"><b>Não</b>Não confirma.</div></div><div class="down"></div><div class="node q">Líquido livre ou instabilidade?</div><div class="split"><div class="node x"><b>Sim</b>Ectópica até prova em contrário → emergência.</div><div class="node o"><b>Não</b>US formal e β-hCG seriado.</div></div>`,go:['gest','fpel','fqsd']},
+{t:'Insuficiência cardíaca no seguimento',h:`<div class="node q">Quantas zonas com ≥ 3 linhas B?</div><div class="split"><div class="node x"><b>Aumentou</b>Congestão piorando: rever diurético e adesão.</div><div class="node o"><b>Poucas / nenhuma</b>Congestão pulmonar improvável.</div></div><div class="down"></div><div class="node q">VCI e derrame pleural</div><div class="split"><div class="node x"><b>VCI larga; derrame</b>Reforça congestão.</div><div class="node o"><b>VCI fina, colaba</b>Cuidado com diurético excessivo.</div></div>`,go:['pulmao','vci'],note:'Anote o número de zonas no prontuário para comparar. O contador automático de linhas B do Butterfly ajuda.'},
+{t:'Dor abdominal ou lombar',h:`<div class="node q">Qual a pergunta?</div><div class="split"><div class="node x"><b>Cólica lombar</b>Hidronefrose do lado da dor → obstrução.</div><div class="node x"><b>Hipocôndrio direito</b>Cálculo + parede > 3 mm + Murphy US → colecistite.</div><div class="node x"><b>Idoso, dor + hipotensão</b>Aorta ≥ 3 cm → emergência.</div><div class="node x"><b>Abdome distendido</b>Ascite? Bexiga cheia?</div></div>`,go:['rim','vesicula','aorta','ascite','bexiga']}
+];
+function vFluxos(){
+ return `<div class="wrap hero"><h1>Fluxos</h1><p>Perguntas em sequência. O POCUS confirma ou afasta o que a clínica levantou; não substitui exame clínico nem exame formal.</p>
+ <div class="flows">${FL.map(f=>`<article class="flow"><h3>${f.t}</h3>${f.h}<p class="go">${f.note?f.note+'<br>':''}Fichas: ${f.go.map(id=>`<a href="#w-${id}">${W[WI[id]].nome}</a>`).join(' · ')}</p></article>`).join('')}</div></div>`;
+}
+
+function vTreino(){
+ return `<div class="wrap hero"><h1>Meu treino</h1><p>Separado das fichas. Marque em que pé está cada janela, registre cada exame e guarde seus prints. Fica salvo só neste aparelho; ninguém mais vê. Use o backup para levar para outro aparelho.</p>
+ <p class="status" id="syncmsg">Salvo neste aparelho.</p>
+ <div class="tsum" id="tsum"></div>
+ <section class="blk"><div class="bh"><span class="n">01</span><h2 style="font-size:22px">Registrar exame</h2></div>
+ <form class="log" id="logf">
+ <label>Data<input type="date" id="f-d" required></label>
+ <label>Janela<select id="f-w">${W.map(w=>`<option value="${w.id}">${w.nome}</option>`).join('')}</select></label>
+ <label>Qualidade<select id="f-q"><option value="b">Boa</option><option value="l">Limitada</option></select></label>
+ <label style="grid-column:1/-1">Nota (opcional)<input type="text" id="f-n" maxlength="140" placeholder="Ex.: achei em 40 s; paciente obeso"></label>
+ <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="b pri" type="submit">Registrar</button><button class="b" type="button" id="f-up" hidden>Adicionar print</button></div>
+ </form><p class="status" id="logmsg" aria-live="polite"></p>
+ <h3 style="margin-top:14px">Últimos exames</h3><ul class="diary" id="diary"></ul></section>
+ <section class="blk"><div class="bh"><span class="n">02</span><h2 style="font-size:22px">Janelas</h2></div><p class="note" style="margin-top:-4px">Meta de referência: 25 exames por janela (diretrizes de emergência citam 25 a 50).</p><div class="tgrid" id="tgrid"></div></section>
+ <section class="blk"><div class="bh"><span class="n">03</span><h2 style="font-size:22px">Modelo para o prontuário</h2></div>
+ <pre id="tpl">POCUS (aparelho portátil), exame focado à beira-leito.
+Pergunta clínica: ___
+Janelas / preset: ___ . Qualidade da imagem: boa / limitada.
+Achados: ___
+Impressão: ___ . Exame focado, não substitui ultrassonografia formal.</pre>
+ <button type="button" class="b" id="copy">Copiar modelo</button> <span id="copied" class="note" aria-live="polite"></span></section>
+ <section class="blk"><div class="bh"><span class="n">04</span><h2 style="font-size:22px">Backup</h2></div>
+ <p class="note" style="margin-top:-4px">Seu registro não sai deste aparelho. Para passar para outro (do celular para o computador, por exemplo), exporte aqui e importe lá.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="b" id="bk-exp">Exportar meu registro</button><button type="button" class="b" id="bk-imp">Importar backup</button></div>
+ <input type="file" id="bk-file" accept="application/json,.json" class="vis" tabindex="-1" aria-hidden="true"><p class="status" id="bkmsg" aria-live="polite"></p></section></div>`;
+}
+
+function vFontes(){
+ const cred=Object.values(IMG).map(i=>`<li><a href="${i.page}" target="_blank" rel="noopener">${esc(i.title)}</a>: ${esc(i.author)}, ${esc(i.license)}</li>`).join('');
+ return `<div class="wrap hero"><h1>Fontes</h1><p>De onde vêm os valores, as imagens e as informações do Butterfly. Valores servem para estudo: confira nos protocolos do seu serviço.</p>
+ <section class="blk"><h2 style="font-size:22px;margin-bottom:8px">Referências</h2><ol class="refs">${Object.keys(R).map(k=>`<li id="ref-${k}">${R[k]}</li>`).join('')}</ol></section>
+ <section class="blk"><h2 style="font-size:22px;margin-bottom:8px">Para aprender cada janela</h2><div class="tw"><table><thead><tr><th>Material</th><th>Para quê</th></tr></thead><tbody>
+ <tr><td><a href="https://www.acep.org/sonoguide" target="_blank" rel="noopener">ACEP SonoGuide</a></td><td>Guia do American College of Emergency Physicians, por aplicação.</td></tr>
+ <tr><td><a href="https://www.coreultrasound.com/5ms" target="_blank" rel="noopener">5 Minute Sono</a></td><td>Vídeos de 5 min por exame.</td></tr>
+ <tr><td><a href="https://www.pocus101.com" target="_blank" rel="noopener">POCUS 101</a></td><td>Artigos ilustrados por aplicação.</td></tr>
+ <tr><td><a href="https://www.thepocusatlas.com" target="_blank" rel="noopener">The POCUS Atlas</a></td><td>Clipes reais normais e alterados.</td></tr>
+ <tr><td><a href="https://www.butterflynetwork.com/int/en-uk/clinical-specialty-category/primary-care" target="_blank" rel="noopener">Butterfly: atenção primária</a></td><td>Presets e ferramentas do aparelho.</td></tr>
+ </tbody></table></div></section>
+ <section class="blk"><h2 style="font-size:22px;margin-bottom:8px">Créditos das imagens</h2><p class="note">Wikimedia Commons, licenças livres. Esquemas desenhados para este guia, simplificados. Fontes tipográficas Archivo, Atkinson Hyperlegible e IBM Plex Mono (SIL Open Font License).</p><ul class="refs">${cred}</ul></section></div>`;
+}
+
+/* ================= roteamento ================= */
+const tabOf=h=>h.startsWith('w-')?'mapa':h;
+let cur=null;
+function go(h){
+ try{history.pushState(null,'','#'+h)}catch(e){try{location.hash=h}catch(e2){}}
+ render(h);
+}
+function route(){let h='';try{h=location.hash.slice(1)}catch(e){}render(h||cur||'mapa')}
+function render(h){
+ h=h||'mapa';cur=h;
+ let html='',tab=tabOf(h);
+ if(h.startsWith('w-')&&WI[h.slice(2)]!==undefined)html=vFicha(W[WI[h.slice(2)]]);
+ else if(h==='basico')html=vBasico();
+ else if(h==='fluxos')html=vFluxos();
+ else if(h==='treino')html=vTreino();
+ else if(h==='fontes')html=vFontes();
+ else {html=vMapa();tab='mapa'}
+ app.innerHTML=html;
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);
+ if(h==='treino')mountTreino();
+ if(h==='fontes'){try{const r=sessionStorage.getItem('goref');if(r){sessionStorage.removeItem('goref');const el=document.getElementById('ref-'+r);if(el){el.scrollIntoView();el.style.background='var(--soft)'}}}catch(e){}}
+}
+addEventListener('hashchange',()=>{let h='';try{h=location.hash.slice(1)}catch(e){}if(h&&h!==cur)render(h)});
+addEventListener('popstate',route);
+
+/* cliques globais */
+document.addEventListener('click',e=>{
+ const lk=e.target.closest('a[href^="#"]');
+ if(lk&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey){const h=lk.getAttribute('href').slice(1);if(h){const r0=lk.dataset.ref;if(r0){try{sessionStorage.setItem('goref',r0)}catch(err){}}e.preventDefault();go(h);return}}
+ const r=e.target.closest('[data-ref]');if(r){try{sessionStorage.setItem('goref',r.dataset.ref)}catch(err){}}
+ const hot=e.target.closest('.hot');if(hot)pickHot(+hot.dataset.hot);
+});
+document.addEventListener('keydown',e=>{const hot=e.target.closest&&e.target.closest('.hot');if(hot&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pickHot(+hot.dataset.hot)}});
+function pickHot(i){
+ const h=HOT[i];
+ if(h.ws.length===1){go('w-'+h.ws[0]);return}
+ document.querySelectorAll('.hot').forEach(g=>g.classList.toggle('on',+g.dataset.hot===i));
+ const c=document.getElementById('chooser');
+ c.innerHTML=`<span class="mono mut">${h.l}:</span>`+h.ws.map(id=>`<a class="pill" href="#w-${id}">${W[WI[id]].nome}</a>`).join('');
+}
+
+/* ================= treino (db por pessoa + assets) ================= */
+let st={estado:{},diario:[],imgs:{}},ref=null,assets=null,mode='local',saving=Promise.resolve(),connected=false;
+const GOAL=25,ST=['Não iniciada','Treinando','Domino'];
+function loadLocal(){try{const s=JSON.parse(localStorage.getItem('pocus-treino-v2')||'null');if(s)st=Object.assign({estado:{},diario:[],imgs:{}},s)}catch(e){}}
+function save(){
+ if(mode==='db'&&ref){const body=JSON.parse(JSON.stringify(st));saving=saving.then(()=>ref.set(body)).catch(()=>msg('Não consegui salvar agora. Tente de novo em instantes.'))}
+ else{try{localStorage.setItem('pocus-treino-v2',JSON.stringify(st))}catch(e){}}
+}
+const msg=t=>{const el=document.getElementById('syncmsg');if(el)el.textContent=t};
+let lastMsg='Conectando ao seu registro…';
+function setMsg(t){lastMsg=t;msg(t)}
+function counts(){const c={};st.diario.forEach(d=>{c[d.w]=(c[d.w]||0)+1});return c}
+function renderTreino(){
+ if(!document.getElementById('tgrid'))return;
+ const c=counts();
+ const dom=W.filter(w=>st.estado[w.id]===2).length,tre=W.filter(w=>st.estado[w.id]===1).length;
+ document.getElementById('tsum').innerHTML=`<div><b>${st.diario.length}</b>exames registrados</div><div><b>${dom}/${W.length}</b>janelas que domino</div><div><b>${tre}</b>em treino</div>`;
+ document.getElementById('tgrid').innerHTML=W.map(w=>{const s=st.estado[w.id]||0,n=c[w.id]||0,ims=st.imgs[w.id]||[];
+  return `<div class="trow" data-win="${w.id}"><div class="top"><a href="#w-${w.id}">${w.nome}</a><span class="cnt">${n}/${GOAL}</span></div>
+  <div class="seg" role="group" aria-label="Estado de ${w.nome}">${ST.map((l,v)=>`<button type="button" data-v="${v}" aria-pressed="${s===v}">${l}</button>`).join('')}</div>
+  <div class="thumbs">${ims.map((im,k)=>`<div class="thumb"><a href="${blobUrl(im.id)}" target="_blank" rel="noopener"><img src="${blobUrl(im.id)}" alt="Meu print: ${esc(w.nome)}"></a>${assets?`<button type="button" data-del="${k}" aria-label="Apagar print">×</button>`:''}</div>`).join('')}</div></div>`}).join('');
+ const dl=st.diario.slice().sort((a,b)=>(b.d||'').localeCompare(a.d||'')||b.t-a.t).slice(0,30);
+ document.getElementById('diary').innerHTML=dl.length?dl.map(d=>`<li><span class="d">${esc(d.d.split('-').reverse().join('/'))}</span><span><b>${esc(W[WI[d.w]]?W[WI[d.w]].nome:d.w)}</b> <span class="qb ${d.q==='l'?'l':''}">${d.q==='l'?'limitada':'boa'}</span>${d.n?`<br><span class="mut">${esc(d.n)}</span>`:''}</span><button type="button" data-rm="${d.t}" aria-label="Apagar registro">×</button></li>`).join(''):'<li><span></span><span class="mut">Nenhum exame ainda. Registre o primeiro acima.</span><span></span></li>';
+ const up=document.getElementById('f-up');if(up)up.hidden=!assets;
+}
+function mountTreino(){
+ const d=document.getElementById('f-d');const t=new Date();d.value=new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+ msg(lastMsg);renderTreino();
+ document.getElementById('logf').addEventListener('submit',e=>{e.preventDefault();
+  const w=document.getElementById('f-w').value;
+  st.diario.push({t:Date.now(),d:document.getElementById('f-d').value,w,q:document.getElementById('f-q').value,n:document.getElementById('f-n').value.trim()});
+  if(!st.estado[w])st.estado[w]=1;
+  document.getElementById('f-n').value='';document.getElementById('logmsg').textContent='Registrado.';renderTreino();save()});
+ document.getElementById('copy').addEventListener('click',()=>{const out=document.getElementById('copied'),tx=document.getElementById('tpl').textContent;
+  try{navigator.clipboard.writeText(tx).then(()=>out.textContent='Copiado.',()=>{out.textContent='Selecione o texto e copie.'})}catch(err){out.textContent='Selecione o texto e copie.'}});
+ document.getElementById('f-up').addEventListener('click',()=>document.getElementById('filein').click());
+}
+document.addEventListener('click',async e=>{
+ const sv=e.target.closest('[data-sv]');if(sv){const blk=sv.closest('.blk');blk.querySelectorAll('[data-sv]').forEach(b=>b.setAttribute('aria-pressed',b===sv));blk.querySelectorAll('[data-svp]').forEach(p=>p.hidden=p.dataset.svp!==sv.dataset.sv);return}
+ const sb=e.target.closest('.trow .seg button');if(sb){const id=sb.closest('.trow').dataset.win;st.estado[id]=+sb.dataset.v;renderTreino();save();return}
+ const rm=e.target.closest('[data-rm]');if(rm){st.diario=st.diario.filter(d=>String(d.t)!==rm.dataset.rm);renderTreino();save();return}
+ const del=e.target.closest('[data-del]');if(del){const id=del.closest('.trow').dataset.win,k=+del.dataset.del,im=(st.imgs[id]||[])[k];if(!im)return;st.imgs[id].splice(k,1);renderTreino();save();try{await assets.delete(im.id)}catch(err){}}
+});
+document.getElementById('filein').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||!assets)return;
+ const id=document.getElementById('f-w')?document.getElementById('f-w').value:W[0].id;
+ const lm=document.getElementById('logmsg');if(lm)lm.textContent='Enviando print…';
+ try{const r=await assets.upload(f);(st.imgs[id]=st.imgs[id]||[]).push({id:r.id,t:Date.now()});renderTreino();save();if(lm)lm.textContent='Print salvo em '+W[WI[id]].nome+'.'}
+ catch(err){if(lm)lm.textContent='Não consegui enviar a imagem ('+(err&&err.code||'erro')+'). Use JPG ou PNG de até 20 MB.'}
+});
+
+/* ---- armazenamento local: prints no IndexedDB, registro no localStorage ---- */
+const IDB=(()=>{let p=null;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('pocus-aps',1);r.onupgradeneeded=()=>r.result.createObjectStore('prints');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+ const tx=(m,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('prints',m),st=t.objectStore('prints'),q=fn(st);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+ return {put:(k,v)=>tx('readwrite',s=>s.put(v,k)),get:k=>tx('readonly',s=>s.get(k)),del:k=>tx('readwrite',s=>s.delete(k))}})();
+const BURL={},PIX='data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+function blobUrl(id){if(BURL[id])return BURL[id];if(BURL[id]===undefined){BURL[id]=null;IDB.get(id).then(bl=>{if(bl){BURL[id]=URL.createObjectURL(bl);renderTreino()}}).catch(()=>{})}return PIX}
+assets=window.indexedDB?{upload:async f=>{const id='p'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);await IDB.put(id,f);return {id}},delete:async id=>{await IDB.del(id);if(BURL[id])URL.revokeObjectURL(BURL[id]);delete BURL[id]}}:null;
+mode='local';
+setMsg('Salvo neste aparelho. Nada é enviado para a internet.'+(assets?'':' Prints indisponíveis neste navegador.'));
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+const b2d=bl=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(bl)});
+document.addEventListener('click',async e=>{
+ if(e.target.closest('#bk-exp')){const m=document.getElementById('bkmsg');m.textContent='Preparando…';
+  const prints={};for(const w in st.imgs)for(const im of st.imgs[w]){try{const bl=await IDB.get(im.id);if(bl)prints[im.id]=await b2d(bl)}catch(err){}}
+  const data=JSON.stringify({app:'pocus-aps',v:1,quando:new Date().toISOString(),st,prints});
+  const url=URL.createObjectURL(new Blob([data],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='pocus-aps-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+  m.textContent='Backup salvo nos downloads deste aparelho.'}
+ if(e.target.closest('#bk-imp'))document.getElementById('bk-file').click();
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id!=='bk-file')return;const f=e.target.files[0];e.target.value='';if(!f)return;const m=document.getElementById('bkmsg');
+ try{const d=JSON.parse(await f.text());if(d.app!=='pocus-aps'||!d.st)throw new Error('formato');
+  if(st.diario.length&&!confirm('Isso substitui o registro deste aparelho pelo do backup. Continuar?'))return;
+  for(const id in (d.prints||{})){const bl=await (await fetch(d.prints[id])).blob();await IDB.put(id,bl)}
+  st=Object.assign({estado:{},diario:[],imgs:{}},d.st);save();renderTreino();m.textContent='Backup importado.'}
+ catch(err){m.textContent='Não consegui ler esse arquivo. Escolha um backup exportado por este app.'}
+});
+/* ---- instalar e funcionar sem internet ---- */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;showInstall()});
+function showInstall(){const el=document.getElementById('install');if(!el)return;
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;if(standalone){el.innerHTML='';return}
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ if(deferred)el.innerHTML='<button type="button" class="b pri" id="do-install">Instalar o aplicativo</button> <span class="note">Funciona sem internet depois de instalado.</span>';
+ else if(ios)el.innerHTML='<span class="note">Para instalar no iPhone/iPad: toque em Compartilhar e depois em <b>Adicionar à Tela de Início</b>.</span>';
+ else el.innerHTML='<span class="note">Para instalar: no menu do navegador, escolha <b>Instalar aplicativo</b> ou <b>Adicionar à tela inicial</b>.</span>';}
+document.addEventListener('click',async e=>{if(e.target.closest('#do-install')&&deferred){deferred.prompt();await deferred.userChoice;deferred=null;showInstall()}});
+addEventListener('hashchange',()=>setTimeout(showInstall,0));setTimeout(showInstall,0);
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+
+loadLocal();route();
+}
+</script>
+
+</body>
+</html>

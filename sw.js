@@ -1,0 +1,9 @@
+const CACHE='pocus-aps-0c11215821';
+const FILES=["./", "index.html", "manifest.webmanifest", "img/apical_4_chamber_view.jpg", "img/ascites_ultrasound_2.jpg", "img/b_lines_on_a_lung_ultrasound_of_a_patien.jpg", "img/baker_s_cyst.jpg", "img/doubleringandyoke.jpg", "img/dvtingroinnocompresible.jpg", "img/embryo_at_5_weeks.jpg", "img/inferior_vena_cava_ultrasound.jpg", "img/leftparasternallongaxis.jpg", "img/pleural_effusion_2.jpg", "img/sea_shore_sign_on_a_lung_ultrasound.jpg", "img/subcostal_view_of_heart.jpg", "img/ultrasonography_of_a_gallstone.jpg", "img/ultrasonography_of_abdominal_aortic_aneu.jpg", "img/ultrasonography_of_centrally_located_sto.jpg", "img/ultrasonography_of_cholecystitis.jpg", "img/ultrasound_of_right_kidney_moderate_hydr.jpg", "img/us_normal_abdominal_aorta.jpg", "img/vci_clip.mp4", "fonts/archivo-latin-500-normal.woff2", "fonts/archivo-latin-700-normal.woff2", "fonts/archivo-latin-800-normal.woff2", "fonts/atkinson-hyperlegible-latin-400-normal.woff2", "fonts/atkinson-hyperlegible-latin-700-normal.woff2", "fonts/ibm-plex-mono-latin-500-normal.woff2", "fonts/ibm-plex-mono-latin-600-normal.woff2", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/maskable-512.png"];
+self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{
+ if(e.request.method!=='GET')return;
+ const u=new URL(e.request.url);if(u.origin!==location.origin)return;
+ e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(r=>r||fetch(e.request).then(res=>{if(res.ok){const cp=res.clone();caches.open(CACHE).then(c=>c.put(e.request,cp))}return res}).catch(()=>caches.match('index.html'))));
+});
